@@ -4,13 +4,15 @@ import assert from 'node:assert/strict';
 import {normalizeNativeProductHtml} from './product-native-preservation.mjs';
 import {normalizeMinimalBenefitsHtml} from './benefits-preservation.mjs';
 import {normalizeHeroHardwareHtml} from './hero-hardware-preservation.mjs';
+import {normalizeBuildPaths} from './build-path-preservation.mjs';
 const hash=value=>createHash('sha256').update(value).digest('hex');
 export async function collectPhase2Preservation(){
   // Explicit 21 November card-specific approvals: normalize only ordering v4, queue v3,
   // inventory v2, reports v3, cashier v4 and exact descriptive alts for the original golden comparison.
   // Original artwork bytes and all other markup/assets remain protected; new
   // derivatives are checked by the verifier and platform/browser regression.
-  const home=normalizeHeroHardwareHtml(normalizeNativeProductHtml(normalizeMinimalBenefitsHtml(await readFile('dist/index.html','utf8'))))
+  const buildPaths=normalizeBuildPaths(await readFile('dist/index.html','utf8'));
+  const home=normalizeHeroHardwareHtml(normalizeNativeProductHtml(normalizeMinimalBenefitsHtml(buildPaths.html)))
     // Owner-approved Card 1 framing wrapper only; keep image attributes/assets and all copy protected.
     .replace(/<div class="platform-image-frame">\s*(<img\b[^>]*>)\s*<\/div>/g,'$1')
     // 24 November: only Hospitality v3 hardware artwork changes; preserve
@@ -75,7 +77,7 @@ export async function collectPhase2Preservation(){
     // Retired Hero derivatives are no longer emitted by Astro. Keep their exact
     // pre-revision bytes archived and checked against the unchanged golden hash.
     const oldHero=file.match(/^dist\/_astro\/(hero-kiosk-transparent-v3\.BE9si6ci_(?:Z157wo7|Z2lKoEI|Z25QlHy)\.webp)$/);
-    assets.push([file,hash(await readFile(oldHero?`assets/archive/${oldHero[1]}`:file))]);
+    assets.push([file,hash(await readFile(oldHero?`assets/archive/${oldHero[1]}`:(buildPaths.currentAssetPaths.get(file)||file)))]);
   }
   // The owner-approved section swap changes reading order, not image markup or pixels.
   return {baseline:'e6495cda963b6b2371eda2186fc7aafb25fa3a8e',sections,imageMarkup:hash(JSON.stringify(artwork.sort())),assets:hash(JSON.stringify(assets)),assetCount:assets.length};

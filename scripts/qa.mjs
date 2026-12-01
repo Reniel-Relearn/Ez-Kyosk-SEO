@@ -4,6 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4322';
+const artifactDir = process.env.QA_ARTIFACT_DIR || 'artifacts';
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
 const context = await browser.newContext();
 const page = await context.newPage();
@@ -11,7 +12,7 @@ const errors = [], failedRequests = [], layouts = [], accessibility = [];
 const routes = ['/', '/offers/', '/articles/', '/contact/', '/privacy/', '/404.html'];
 page.on('pageerror', error => errors.push(error.message));
 page.on('response', response => { if (response.status() >= 400) failedRequests.push({ url: response.url(), status: response.status() }); });
-await mkdir('artifacts', { recursive: true });
+await mkdir(artifactDir, { recursive: true });
 
 try {
   for (const width of [320, 390, 768, 1024, 1440, 1920]) {
@@ -80,7 +81,7 @@ try {
       assert.equal(state.logos.length, 2);
       assert.ok(state.logos.every(logo => logo.loaded && Math.abs(logo.ratio - logo.original) < .03), `${route}: undistorted logos`);
       layouts.push({ route, width, ...state });
-      if (width === 390 || width === 1440) await page.screenshot({ path: `artifacts/${route === '/' ? 'home' : route.split('/')[1]}-${width}.png`, fullPage: true });
+      if (width === 390 || width === 1440) await page.screenshot({ path: `${artifactDir}/${route === '/' ? 'home' : route.split('/')[1]}-${width}.png`, fullPage: true });
       await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
       const headerTop = await page.locator('.site-header').evaluate(header => header.getBoundingClientRect().top);
       assert.ok(Math.abs(headerTop) < 1, `${route} ${width}: header remains pinned while scrolling`);
@@ -192,12 +193,12 @@ try {
         assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
         const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
         accessibility.push({ theme, route, width, violations: result.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target) })) });
-        if (route === '/') await page.screenshot({ path: `artifacts/home-${theme}-${width}.png`, fullPage: true });
+        if (route === '/') await page.screenshot({ path: `${artifactDir}/home-${theme}-${width}.png`, fullPage: true });
       }
     }
   }
   const report = { layouts, accessibility, errors, failedRequests, previewPosts, managedForm: 'mocked success and failure passed', keyboard: 'menu, Escape, focus return, FAQ, product tabs, and theme toggle passed' };
-  await writeFile('artifacts/qa-report.json', JSON.stringify(report, null, 2));
+  await writeFile(`${artifactDir}/qa-report.json`, JSON.stringify(report, null, 2));
   console.log(JSON.stringify({ layoutChecks: layouts.length, accessibility, errors, failedRequests, previewPosts, managedForm: report.managedForm, keyboard: report.keyboard }, null, 2));
   assert.ok(accessibility.every(result => result.violations.length === 0), 'Accessibility violations');
   assert.equal(errors.length, 0, 'Browser errors');

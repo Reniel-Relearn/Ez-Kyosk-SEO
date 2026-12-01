@@ -2,6 +2,7 @@
 import BrandLogo from '../components/BrandLogo.astro';
 import { brandName } from '../lib/brand';
 import { sitePath } from '../lib/sitePath';
+import { searchIndexingEnabled, pageIsIndexable } from '../lib/searchPolicy.mjs';
 import '../styles/global.css';
 import '../styles/navigation.css';
 import '../styles/ending.css';
@@ -17,6 +18,8 @@ const {
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
+const allowIndexing = searchIndexingEnabled(Astro.site, import.meta.env.PUBLIC_SEARCH_INDEXING_ENABLED)
+  && !legacy && pageIsIndexable(pathname, import.meta.env.BASE_URL);
 const canonical = Astro.site ? new URL(pathname, Astro.site).href : undefined;
 const siteRoot = Astro.site ? new URL(sitePath('/'), Astro.site).href : undefined;
 const sharingImageUrl = Astro.site ? new URL(sitePath('/brand-social.png'), Astro.site).href : undefined;
@@ -65,7 +68,7 @@ const schema = canonical ? {
     <meta name="twitter:description" content={description} />
     {sharingImageUrl && <><meta name="twitter:image" content={sharingImageUrl} /><meta name="twitter:image:alt" content="Official Ez Kyosk logo and self-ordering kiosk icon" /></>}
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\u003c')} />}
-    {(!Astro.site || legacy) && <meta name="robots" content="noindex, nofollow" />}
+    {!allowIndexing && <meta name="robots" content="noindex, nofollow" />}
   </head>
   <body data-home-hero={homeHero ? 'true' : undefined} data-retained-page={retainedPage ? 'true' : undefined} data-home-url={sitePath('/')}>
     <a class="skip-link" href="#main">Skip to content</a>
