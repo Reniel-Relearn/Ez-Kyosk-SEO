@@ -8,8 +8,28 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - base: /
+            site: ''
+            indexing: 'false'
+          - base: /Ez-Kyosk-SEO
+            site: ''
+            indexing: 'false'
+          - base: /
+            site: https://www.ezkyosk.com
+            indexing: 'false'
+          - base: /
+            site: https://www.ezkyosk.com
+            indexing: 'true'
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
+      BASE_PATH: ${{ matrix.base }}
+      SITE_URL: ${{ matrix.site }}
+      # The true case is a build-test only, never a Pages deployment.
+      PUBLIC_SEARCH_INDEXING_ENABLED: ${{ matrix.indexing }}
+      PUBLIC_FORM_ENDPOINT: ''
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,5 +37,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - run: node --test scripts/search-policy.test.mjs
       - run: npm run build
       - run: node scripts/verify-build.mjs
+      - run: node scripts/check-preservation.mjs

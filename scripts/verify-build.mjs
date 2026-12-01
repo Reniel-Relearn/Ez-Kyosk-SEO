@@ -5,10 +5,12 @@ import sharp from 'sharp';
 import { createHash } from 'node:crypto';
 import { journeyImages } from '../src/data/journeyImages.mjs';
 import { faqs } from '../src/data/product.ts';
+import { indexableRoutes, searchIndexingEnabled, pageIsIndexable } from '../src/lib/searchPolicy.mjs';
 
 const paths = ['', 'offers', 'articles', 'features', 'how-it-works', 'solutions', 'about', 'contact', 'privacy'];
 const retired = ['features','how-it-works','solutions','about'];
 const basePath = `/${(process.env.BASE_PATH || '').replace(/^\/+|\/+$/g, '')}`.replace(/^\/$/, '');
+const indexingEnabled = searchIndexingEnabled(process.env.SITE_URL, process.env.PUBLIC_SEARCH_INDEXING_ENABLED);
 const pages = new Map();
 const titles = new Set();
 const descriptions = new Set();
@@ -37,7 +39,7 @@ for (const path of paths) {
   if (process.env.SITE_URL) {
     const expected = new URL(publicPath(url), process.env.SITE_URL).href;
     assert.ok(html.includes(`rel="canonical" href="${expected}"`), `${url}: canonical`);
-    assert.equal(html.includes('noindex, nofollow'), retired.includes(path), `${url}: legacy routes stay noindex`);
+    assert.equal(html.includes('noindex, nofollow'), !indexingEnabled || !pageIsIndexable(publicPath(url), basePath), `${url}: explicit search permission and published-route allowlist`);
     assert.ok(html.includes('property="og:image"'), `${url}: sharing image`);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1]);
     const nodes = schema['@graph'] || [schema];
@@ -69,14 +71,15 @@ for (const [pageUrl, html] of pages) {
 }
 
 const robots = await readFile('dist/robots.txt', 'utf8');
-assert.ok(robots.includes(process.env.SITE_URL ? 'Allow: /' : 'Disallow: /'));
-if (process.env.SITE_URL) {
+assert.ok(robots.includes(indexingEnabled ? 'Allow: /' : 'Disallow: /'));
+if (indexingEnabled) {
   assert.equal(robots.match(/^Sitemap: (.+)$/m)?.[1], new URL(publicPath('/sitemap.xml'), process.env.SITE_URL).href, 'robots advertises exact base-aware sitemap URL');
 } else {
   assert.equal(robots, 'User-agent: *\nDisallow: /\n', 'preview remains blocked without an advertised sitemap');
 }
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
-assert.equal((sitemap.match(/<loc>/g) || []).length, process.env.SITE_URL ? 5 : 0);
+const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+assert.deepEqual(sitemapLocations, indexingEnabled ? indexableRoutes.map(route => new URL(publicPath(route), process.env.SITE_URL).href) : [], 'only approved published routes appear; reserved Articles excluded');
 await access('dist/favicon.png');
 await access('dist/brand-social.png');
 await verifyHeroImage('assets/hero-kiosk-transparent-v3.webp');
@@ -384,6 +387,7 @@ for (const [id, { stem, alt }] of Object.entries(journeyImages)) {
   }
 }
 const notFound = await readFile('dist/404.html', 'utf8');
+assert.ok(notFound.includes('name="robots" content="noindex, nofollow"'), '404 stays noindex even when search launch is enabled');
 for (const [path,section] of [['features','products'],['how-it-works','how-it-works'],['solutions','industries'],['about','about-us']]) {
   const html=pages.get('/'+path+'/');
   assert.ok(html.includes('data-legacy-section="'+section+'"'),'legacy fallback destination');

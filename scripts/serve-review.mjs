@@ -1,7 +1,9 @@
 import {createServer} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,sep,extname} from 'node:path';
-const root=resolve('dist'),base='/Ez-Kyosk-SEO',port=Number(process.env.REVIEW_PORT||4332);
+const root=resolve(process.env.REVIEW_ROOT||'dist');
+const base=(process.env.REVIEW_BASE_PATH??process.env.BASE_PATH??'/').replace(/\/$/,'');
+const port=Number(process.env.REVIEW_PORT||4332);
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.xml':'application/xml','.txt':'text/plain'};
 createServer(async(req,res)=>{
  try{
