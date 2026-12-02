@@ -12,12 +12,12 @@ The website stays on GitHub Pages; GoDaddy supplies the registered domain, DNS a
 | --- | --- | --- |
 | Domain ezkyosk.com purchased | Complete, owner confirmed | Purchased December 1, 2026; expiry/next charge still need the account |
 | info@ezkyosk.com purchased | Complete, owner confirmed | Product is GoDaddy Professional Email, not assumed Microsoft 365 |
-| Mailbox sends and receives | Complete, owner tested | Repeat after DNS changes and after form delivery activation |
+| Mailbox sends and receives | Complete, owner tested before and after DNS edits | Both directions work after cutover DNS changes; actual website-form delivery remains separate |
 | GitHub ownership TXT verification | Complete, owner confirmed | Keep the verification TXT; its long hostname is not the public website address |
 | Website DNS backup | Complete, owner confirmed | Export saved privately; Forwarding screenshot shows domain/subdomains not set up |
-| Preferred www address | Agreed target | Earlier repository screenshot has apex ezkyosk.com with DNS error; reconcile during cutover |
-| Root-path website build | Prepared locally, not published | Phase C branch prepare/domain-phase-c; root canonical, separate indexing gate and preview-only form |
-| Website DNS and HTTPS | Pending verification/cutover | Earlier GoDaddy screenshot shows parked apex and www pointing to apex |
+| Preferred www address | Configured in GitHub Pages | Updated/read back www.ezkyosk.com; DNS and certificate still pending |
+| Root-path website build | Published via PR #57 | Merge 04329ca; Pages run 46679777316 and four main CI checks passed; target DNS still parked |
+| Website DNS and HTTPS | Complete, verified December 2, 2026 | Valid certificate covers both names; HTTPS enforced; entry/deeper-path/old-link redirects and live browser/asset checks passed |
 | Real demo-request delivery | Not activated | Current Contact form is preview-only without PUBLIC_FORM_ENDPOINT |
 | Form provider and privacy terms | Needs approval | Do not buy a service or collect visitor data automatically |
 | Search indexing | Separate launch gate | Keep review restrictions until explicitly approved |
@@ -132,6 +132,8 @@ Acceptance: intended public DNS answers appear, GitHub domain check succeeds and
 
 ## Phase E. HTTPS and domain acceptance
 
+**Complete — December 2, 2026.** Authoritative/public DNS is correct. After confirming both hostnames were HTTPS-eligible, one documented Pages binding reset (remove/immediately restore www) restarted the stalled request. GitHub issued a certificate for www and apex; strict TLS passed and HTTPS enforcement is enabled. Live HTTPS checks passed: 36 responsive layouts, 24 sampled accessibility scans, six documents, 67 asset-byte comparisons, reduced-motion/no-JavaScript fallback and preview-only form behavior. Owner confirmed post-DNS email sending/receiving. Eight entry/deeper-path/old-review-link checks reach HTTPS www. The last cached uncompressed HTTP response expired and plain GET/HEAD redirect checks passed. No insecure certificate bypass, real form submission or new service was used.
+
 1. Allow GitHub to provision the certificate; enable/confirm Enforce HTTPS when available. Diagnose DNS conflicts before repeatedly deleting/re-adding the domain. [GitHub HTTPS guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https).
 2. Test all four entry points: http://ezkyosk.com, https://ezkyosk.com, http://www.ezkyosk.com and https://www.ezkyosk.com. Final destination must be the HTTPS www version without redirect loops or certificate warnings. Test /offers/, /contact/ and /privacy/ as well as Home; inspect legacy route behavior and old review-link redirects.
 3. Confirm HTML, CSS, scripts, images, font files and logo filter load without old-prefix 404s or mixed HTTP content. Compare referenced live asset hashes with the clean approved build.
@@ -200,12 +202,20 @@ Final working outcome: https://www.ezkyosk.com works over HTTPS; apex redirects;
 - [x] Owner confirmed GitHub domain verification succeeds.
 - [ ] Record real domain/mail renewal dates and save complete DNS backup.
 - [x] Approve and implement root-domain configuration with explicit indexing gate locally.
-- [ ] Review root build, approve publication and coordinate custom-domain/DNS cutover.
-- [ ] Verify www/apex/HTTPS, pages/assets and mailbox after cutover.
+- [x] Review root build, approve publication and coordinate custom-domain/DNS cutover; PR #57 deployed and owner saved website DNS edits.
+- [x] Verify www/apex/HTTPS, pages/assets and mailbox after cutover (December 2, 2026).
 - [ ] Approve form provider, CTA behavior, privacy, spam controls and any costs.
 - [ ] Implement/test automatic demo emails to info@ and secondary mailto fallback.
 - [ ] Approve/publicize form release; verify actual inbox receipt and reply.
 - [ ] Separately approve production indexing; update relevant focused issues accurately.
 - [ ] Record operational owner, quotas, renewal review and rollback evidence.
 
-**Current executable scope: prepare the approved release and configure GitHub Pages for www, then stop for owner-only website DNS edits.** Owner has saved the complete DNS backup and confirmed forwarding is not configured. Phase C local review and Phases D/E publication/cutover are approved. Buying/verifying the domain does not by itself complete DNS/HTTPS or activate the form. The separate Benefits text-color revision and new two-product YourAI/Ordering page remain outside this phase.
+**Next approval gate: Phase F provider/privacy planning.** Phase E is complete: certificate, enforced HTTPS, final redirects, live browser/assets and post-DNS mailbox continuity are verified. PR #57 is merged/deployed (04329ca). No further DNS edits or forwarding are needed. Actual email authentication headers have not been inspected; keep #41 open for that acceptance without conflating it with automatic website delivery (#42). The Benefits text-color revision and new two-product YourAI/Ordering page remain separate; indexing and actual inquiry delivery remain off.
+
+## 6. What the DNS records mean, and whether they are secret
+
+DNS is the public address book for the domain, not the website source code or a credential store. The edited A records direct ezkyosk.com to GitHub Pages' four published IPv4 addresses; these are shared hosting infrastructure addresses, not the owner's personal IPs or four separate websites. The www CNAME gives www.ezkyosk.com the GitHub account's Pages hostname as its DNS alias. GitHub's custom-domain binding selects this website, and GitHub's HTTP service handles the apex/www redirect; a DNS alias itself is not an HTTP redirect.
+
+TTL is the cache lifetime in seconds (600 = 10 minutes, 3600 = one hour), not a password, renewal term or guarantee of worldwide convergence by that time. Nameservers remain at GoDaddy, so GoDaddy still manages DNS while GitHub serves the website. MX routes mail to the email provider; SPF/DKIM/DMARC help recipients authenticate mail and apply anti-spoofing policies. These working email records were intentionally preserved.
+
+The published A/CNAME/NS/MX/TXT records, DKIM public information and ownership-verification DNS record are publicly queryable. Reading them does not grant account access. Their integrity is important: only authorized account administrators should change them. Keep passwords, MFA/recovery codes, API tokens, SMTP credentials, private cryptographic keys and domain transfer authorization codes secret; do not post those or billing/account screens publicly. The supplied DNS values are not secret login credentials.

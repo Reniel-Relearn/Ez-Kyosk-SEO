@@ -2,7 +2,7 @@
 
 An Astro marketing website for Ez Kyosk, designed for local review before production launch. The repository contains the website only; kiosk ordering, payment, POS, inventory, and order-processing services run outside this codebase.
 
-Public design review: `https://reniel-relearn.github.io/Ez-Kyosk-SEO/`
+Published website: **https://www.ezkyosk.com/**. The former GitHub Pages review URL redirects here.
 
 Brand name and original logo/icon sources: [brand guidelines](docs/BRAND_GUIDELINES.md). Run `node scripts/prepare-brand-assets.mjs` after an approved source-logo update to refresh favicon/social derivatives.
 
@@ -31,7 +31,7 @@ Copy `.env.example` to `.env` for local configuration. Keep real environment val
 - `PUBLIC_FORM_ENDPOINT` is an approved managed inquiry endpoint.
 - `PUBLIC_CONTACT_EMAIL` is the approved public business contact address.
 
-Phase C custom-domain preparation is local-only until separate cutover/publication approval. The prepared workflow uses `https://www.ezkyosk.com`, indexing off, `info@ezkyosk.com` and no form endpoint. Do not push this workflow to main before coordinating the domain/DNS cutover.
+The owner-approved custom-domain cutover is published through PR #57. The deployment uses `https://www.ezkyosk.com`, indexing off, `info@ezkyosk.com` and no form endpoint. HTTPS is enabled; automatic inquiry delivery and search indexing still require separate approval. Preserve working email DNS during any future domain changes.
 
 Run `npm run check:domain` for six build configurations and unchanged golden asset checks. It leaves `dist` as the root-domain blocked-indexing preview. For that build on Windows:
 
@@ -45,6 +45,6 @@ Open `http://127.0.0.1:4340/`. For a legacy snapshot, set `REVIEW_ROOT=artifacts
 
 ## Current status
 
-The full responsive redesign, product content, technical SEO foundation, preview-safe inquiry flow, and automated checks are complete. GitHub Pages provides a public, unindexed design-review deployment from `main`. Production launch remains gated by owner approval plus confirmed business/privacy details, an inquiry provider, production hosting, domain, and accounts.
+GitHub Pages serves the approved website at the custom domain with HTTPS. The owner confirmed GoDaddy Professional Email sends and receives after the DNS changes. The site remains unindexed and Contact remains preview-only: production inquiry delivery needs an approved provider, privacy wording and verified delivery; search indexing is a separate launch gate. Domain/mail renewal dates still need account confirmation.
 
 See [the owner guide](docs/OWNER_GUIDE.md), [development progress](docs/DEVELOPMENT_PROGRESS.md), [project roadmap](docs/PROJECT_PLAN.md), and [deployment guide](docs/DEPLOYMENT_GUIDE.md).
