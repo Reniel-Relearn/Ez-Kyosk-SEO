@@ -1,6 +1,18 @@
-# Domain launch — Phase C local review
+# Domain launch — implementation and verification record (Phases C–E)
 
-Date: December 1, 2026 (Asia/Manila). Branch: `prepare/domain-phase-c`, based on published `9fe5fda`. Status: **local review approved; Phases D/E publication and cutover authorized, release preparation in progress**. Owner confirmed the DNS zone backup is saved. The supplied Forwarding screenshot shows both domain and subdomain forwarding are not configured. Keep forwarding unchanged; GitHub will handle the apex/www redirect after correct DNS setup. No GoDaddy DNS edits or real form activation have been performed.
+Initial implementation: December 1, 2026; live verification: **December 2, 2026, Asia/Manila**. Runtime release: `04329ca` through PR #57, based on former release `9fe5fda`. Status: **Phases C–E complete: https://www.ezkyosk.com/ is verified with enforced HTTPS and intended redirects**. Owner saved the full DNS backup and website DNS edits and confirmed the post-DNS mailbox retest passed. Forwarding is not configured; GitHub handles the apex/www redirect. No GoDaddy DNS edits or real form activation have been performed by the developer.
+
+Publication record: [PR #57](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/pull/57), merge SHA `04329caa43864e479c0d01ae1c8f7f3bba76d38c`. [Pages deployment 46679777316](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/actions/runs/46679777316) succeeded; [all four main checks 46679777450](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/actions/runs/46679777450) passed. Pages custom domain changed via API from `ezkyosk.com` to `www.ezkyosk.com` and was read back successfully; ownership remains verified. Domain issue #40 meets its acceptance criteria; #41 retains the separate actual email-authentication-header check. Indexing and automatic form delivery remain off.
+
+DNS follow-up: owner saved the four GitHub A records and correct www CNAME. Google/Cloudflare and both GoDaddy authoritative nameservers return the intended values. The early December 1 cached www-to-apex answer was transient. Apex A and both MX records match the intended setup; no conflicting apex AAAA/CAA configuration was found. The www alias resolves to GitHub IPv4/IPv6 addresses, and its inherited CAA permits Let's Encrypt. One SPF policy, both provider DKIM selector CNAMEs and DMARC remain present. No email/NS/forwarding records were changed by the developer.
+
+Certificate recovery on December 2: GitHub confirmed valid, HTTPS-eligible DNS for both hostnames, but its certificate was still missing after the overnight wait. Following GitHub's documented recovery procedure, the verified www custom-domain binding was removed and immediately restored once, without deleting the Pages site or changing DNS. Ownership remained verified. Certificate status progressed from `new` to `approved`; strict TLS verification succeeded for www and apex, then `https_enforced=true` was enabled and read back. The certificate covers both hostnames (reported expiry March 2, 2027); this is not the domain/email subscription renewal date. No insecure certificate override was used.
+
+Live HTTPS results: 36 responsive layouts and 24 sampled accessibility scans passed with no sampled violations, console/load errors or real preview submissions. Keyboard/menu/focus-return, independent cards, product tabs/quantities, FAQs, persistent themes and mocked form success/failure checks passed. Reduced-motion desktop/mobile visual captures and JavaScript-disabled Contact safety passed. All 67 referenced live image variants, styles, scripts and fonts match approved local build bytes. Six documents have the expected canonical/noindex/root-path metadata, robots blocks crawling, sitemap is empty, and an actual absent URL returns the custom 404. Eight GET redirect checks reach HTTPS www. The remaining old uncompressed HTTP response expired; plain curl GET and HEAD both confirmed the enforced HTTPS redirect at approximately 09:09 Asia/Manila. No redirect loop or certificate warning remains in the tested paths. The earlier HTTP-only browser attempt was blocked by the client; the successful HTTPS suite supersedes it.
+
+Owner confirmed post-DNS email sending and receiving work. This confirms mailbox continuity, not website-form delivery or actual SPF/DKIM/DMARC message-header results. Issue #41 should remain open for that final authentication acceptance; automatic form delivery remains #42. No real form submission was made.
+
+Local live evidence: `artifacts/domain-phase-e/live-acceptance.json`, `artifacts/domain-phase-e/https/qa-report.json`, reduced-motion Hero captures and the pre-change snapshot in `artifacts/domain-phase-d/pages-before.json`. These ignored artifacts contain test evidence, not deployed website content. The separate strict header/backdrop contrast concern (#32) is not resolved by sampled accessibility results.
 
 Pre-change cutover baseline: authenticated GitHub access succeeds; remote main is `9fe5fda`. Pages custom domain is `ezkyosk.com`, ownership verified, HTTPS enforcement off. Public apex A answers are `15.197.148.33` and `3.33.130.190`, and www is a CNAME to `ezkyosk.com`, not GitHub. The two public MX records match GoDaddy Professional Email. Public observations are not a substitute for the owner-held complete DNS backup. Publication and www Pages configuration may now proceed; stop for owner-only GoDaddy website DNS edits and later mailbox retesting.
 
@@ -24,7 +36,7 @@ These local servers must remain running. Neither URL proves the public custom do
 
 No visual redesign or content expansion was included. The Benefits white-heading revision and new dedicated page for EzKyosk Ordering/YourAI Receptionist remain separate later tasks.
 
-## Verification results
+## Phase C local verification results
 
 | Check | Result |
 | --- | --- |
@@ -67,12 +79,12 @@ In another terminal, serve the legacy snapshot with `REVIEW_ROOT=artifacts/domai
 
 Run `node scripts/qa-domain-preparation.mjs` with both servers available. Run the general suite separately for each path using `QA_BASE_URL` and distinct `QA_ARTIFACT_DIR` values, then `npm run qa`.
 
-## Next approval gate — no automatic cutover
+## Cutover record and remaining approval gates
 
-1. Owner reviews the local build and exact scoped diff; approve publication/cutover separately.
-2. Save complete DNS, forwarding and current Pages settings, plus rollback evidence. Preserve every working email record and the verified ownership TXT.
-3. Follow Phase D of the [launch plan](DOMAIN_EMAIL_LAUNCH_PLAN_2026-12-01.md): coordinate the www Pages setting, approved root build publication and website-only A/CNAME edits. Do not publish the root build as a completed migration under the old subpath.
-4. Follow Phase E: verify www/apex redirects, HTTPS, assets/pages and mailbox send/receive. Do not claim domain launch complete before these pass.
-5. Keep indexing off. Provider selection, privacy approval and actual inquiry delivery belong to later phases; verify real delivery before enabling the production form.
+1. Owner reviewed/approved the local build and Phases D/E publication/cutover.
+2. Owner saved the complete DNS backup and no-forwarding screenshot; the former Pages/build state is recorded for rollback.
+3. Phase D: runtime release PR #57 deployed; Pages www setting and owner website-only DNS edits are in place. Working email DNS and nameservers were preserved.
+4. Phase E complete: certificate approved, HTTPS enforced, all tested entry points/deeper paths/old review link reach HTTPS www, the stale HTTP cache has expired, live browser/asset checks passed and mailbox continuity is owner-confirmed. No further owner action is needed for the domain milestone.
+5. Phase F needs separate owner approval to compare/select the inquiry provider and approve privacy, spam controls and costs. No service purchase/account setup/production form activation is authorized yet. Keep search indexing off until its own approval gate.
 
 Purchase date is owner-confirmed December 1, 2026. Expiry/next charge dates for domain and email still need account confirmation. No cancellation or renewal reminder has been scheduled.
