@@ -4,6 +4,7 @@ body[data-home-hero] .benefits-section { padding-block:clamp(24px,2.5vw,36px); }
 body[data-home-hero] .benefits-section .benefits-panel {
   --benefits-panel-bg:#172033;
   --blue:#60a5fa;
+  --benefits-heading:#ffffff;
   --cyan:#22d3ee;
   --text:#f8fafc;
   --text-muted:#cbd5e1;
@@ -14,17 +15,18 @@ body[data-home-hero] .benefits-section .benefits-panel {
 html[data-theme='dark'] body[data-home-hero] .benefits-section .benefits-panel {
   --benefits-panel-bg:#ffffff;
   --blue:#2563eb;
+  --benefits-heading:#2563eb;
   --cyan:#0e7490;
   --text:#0f172a;
   --text-muted:#475569;
   --line:#e2e8f0;
 }
-body[data-home-hero] .benefits-section .benefits-panel > h2 { margin:0 0 30px; color:var(--blue); font-size:clamp(17px,1.6vw,22px); font-weight:750; line-height:1.4; letter-spacing:.015em; text-transform:uppercase; }
+body[data-home-hero] .benefits-section .benefits-panel > h2 { margin:0 0 30px; color:var(--benefits-heading); font-size:clamp(17px,1.6vw,22px); font-weight:750; line-height:1.4; letter-spacing:.015em; text-transform:uppercase; }
 body[data-home-hero] .benefits-section .benefit-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:auto; gap:28px; margin:0; padding:0; border:0; border-radius:0; background:transparent; overflow:visible; }
 body[data-home-hero] .benefits-section .benefit-grid article,
 body[data-home-hero] .benefits-section .benefit-grid article:hover { display:block; grid-row:auto; min-width:0; min-height:0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; transform:none; transition:none; text-align:center; }
 body[data-home-hero] .benefits-section .benefit-icon { width:64px; height:64px; margin:0 auto 14px; }
-body[data-home-hero] .benefits-section .benefit-grid h3 { max-width:none; margin:0; font-size:clamp(18px,1.6vw,22px); font-weight:700; line-height:1.35; color:var(--blue); }
+body[data-home-hero] .benefits-section .benefit-grid h3 { max-width:none; margin:0; font-size:clamp(18px,1.6vw,22px); font-weight:700; line-height:1.35; color:var(--benefits-heading); }
 body[data-home-hero] .benefits-section .benefit-grid article > p,
 body[data-home-hero] .benefits-section .benefit-grid article:hover > p { max-width:30ch; margin:14px auto 0; color:var(--text-muted); font-size:14px; line-height:1.65; }
 @media(max-width:720px) {
