@@ -1,0 +1,93 @@
+---
+import YourAILayout from '../layouts/YourAIReceptionistLayout.astro';
+import {Image} from 'astro:assets';
+import host from '../../assets/yourai-host-master-approved.png';
+import portraitUI from '../../assets/yourai-kiosk-ui.png';
+import landscapeUI from '../../assets/yourai-destop-ui.png';
+import {sitePath} from '../lib/sitePath';
+const contact=sitePath('/contact/');
+const arrival=[
+  ['Registration, prepared','Authorized staff create guest registrations and generate downloadable QR passes.','M5 4h14v16H5z M9 8h6M9 12h6M9 16h3'],
+  ['A choice at check-in','Guests scan their QR pass or enter their exact registered name when the pass is unavailable.','M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h4v4h-6z'],
+  ['Verification, not guesswork','The application checks the registration record. Unmatched details lead to retry or staff guidance.','M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3zM8 12l3 3 5-6'],
+  ['A welcome that speaks','First-time and returning guests receive different spoken welcome announcements.','M4 9h4l5-4v14l-5-4H4zM17 8c3 2 3 6 0 8M20 5c5 4 5 10 0 14'],
+];
+const questions=[
+  ['Can we see YourAI before discussing a quotation?','Yes. YourAI is a working prototype ready for client presentations. Request a demonstration so we can walk through the receptionist experience and discuss the needs of your business or occasion.'],
+  ['Can the avatar be tailored to our brand?','A tailored avatar identity, attire, styling, greetings and voice options can be discussed. Design, feasibility, development and usage arrangements are confirmed in your quotation; there is no instant avatar editor on this page.'],
+  ['Does Yumi decide whether a guest is registered?','No. The application and database check the registration. AI conversation does not approve, invent or change that result. Guests can scan a QR pass or use their exact registered name.'],
+  ['What languages and equipment should we plan for?','The current presentation baseline is English. Other language needs, pronunciation and physical kiosk compatibility are discussed and validated for the agreed configuration. Fluent bilingual speech or acceptance on every device is not assumed.'],
+  ['Does the voice experience need internet access?','Yes. AI voice conversations depend on internet connectivity, provider availability and available usage credits. The controlled AI prototype is configured for one simultaneous conversation, up to 90 seconds per session and a shared limit of 30 sessions daily. Client capacity, session behavior and service costs must be agreed separately; these are not unlimited-use promises.'],
+  ['What happens if a guest cannot be verified?','An unmatched record, ambiguous name or registration-service failure must not be presented as successful check-in. The application provides a recovery path such as retrying, entering a registered name or asking staff for help.'],
+  ['What is included in a quotation?','We discuss your reception setting, approved information, avatar requirements, registration flow, devices, expected usage and support needs. The proposal confirms deliverables, costs, configuration or development work and validation before deployment. Appointment booking, calendar or CRM integrations and WhatsApp are not claimed as existing features.'],
+];
+---
+<YourAILayout>
+  <div class="ya-opening" id="yourai-top">
+    <section class="ya-hero ya-boundary" aria-labelledby="yourai-title">
+      <div class="ya-hero-copy">
+        <span class="ya-eyebrow">YourAI · AI Receptionist System</span>
+        <h1 id="yourai-title">A welcome<br />worth <span>remembering.</span></h1>
+        <p class="ya-lead">Meet Yumi. A digital attendant that brings conversation, guest verification and spoken welcomes into one reception experience.</p>
+        <div class="ya-actions"><a class="ya-button ya-button--gold" href={contact}>Request a Quotation</a><a class="ya-button ya-button--outline" href={contact}>Request a Demonstration</a></div>
+        <p class="ya-availability">A working prototype, ready for client presentations.<br />Your business requirements shape the next step.</p>
+      </div>
+      <figure class="ya-hero-art">
+        <div class="ya-portrait-glow" aria-hidden="true"></div>
+        <Image src={host} alt="Yumi, YourAI's digital receptionist, with long dark hair and a white and pale-blue outfit" width={900} widths={[360,600,840,1100]} sizes="(max-width: 760px) 90vw, (max-width: 1280px) 44vw, 550px" format="webp" quality={86} loading="eager" fetchpriority="high" />
+        <figcaption><span>Meet Yumi</span><small>Your digital front of house</small></figcaption>
+      </figure>
+    </section>
+    <div class="ya-signature ya-boundary" aria-label="Three connected reception capabilities"><p><span>Engage</span>Conversations with purpose.</p><p><span>Verify</span>A clearer arrival experience.</p><p><span>Welcome</span>A personal touch, spoken aloud.</p></div>
+  </div>
+
+  <section class="ya-section ya-boundary ya-meet" aria-labelledby="meet-yumi-title">
+    <div class="ya-heading"><span class="ya-eyebrow">Presence meets purpose</span><h2 id="meet-yumi-title">More than a screen.<br /><span>A way to connect.</span></h2><p class="ya-lead">Yumi gives guests a face to speak to and a clear place to begin. Tap to talk, ask a question, or move straight to check-in.</p></div>
+    <div class="ya-meet-details"><article><h3>Start with a conversation</h3><p>Tap-to-talk voice conversations support follow-up questions, with answers grounded in approved information.</p></article><article><h3>Keep the interaction clear</h3><p>The digital host moves through idle, listening, processing and speaking states as the conversation progresses.</p></article><article><h3>Let the application verify</h3><p>Guest registration is checked by the application and database. A conversation is never a substitute for a verified record.</p></article></div>
+    <ol class="ya-states" aria-label="YourAI conversation states"><li><span class="ya-state-icon" aria-hidden="true">○</span><strong>Idle</strong><span>Ready to begin</span></li><li><span class="ya-state-icon ya-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><strong>Listening</strong><span>Your guest has the floor</span></li><li><span class="ya-state-icon" aria-hidden="true">◌</span><strong>Processing</strong><span>Preparing a response</span></li><li><span class="ya-state-icon ya-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>Speaking</strong><span>Bringing the answer to life</span></li></ol>
+  </section>
+
+  <section class="ya-custom-wrap" aria-labelledby="custom-avatar-title">
+    <div class="ya-section ya-boundary ya-custom">
+      <figure class="ya-custom-portrait"><Image src={host} alt="The approved Yumi identity, shown as the starting point for a tailored avatar discussion" width={650} widths={[360,520,650]} sizes="(max-width: 760px) 85vw, 420px" format="webp" quality={84} loading="lazy" /><figcaption><strong>Yumi</strong><span>The current YourAI digital host</span></figcaption></figure>
+      <div><span class="ya-eyebrow">A digital presence shaped around you</span><h2 id="custom-avatar-title">Meet Yumi.<br /><span>Imagine your own.</span></h2><p class="ya-lead">Your reception has a personality. Your digital presence can be designed to reflect it.</p><dl class="ya-custom-options"><div><dt>Visual identity</dt><dd>Discuss an avatar's attire, styling and brand-aligned presentation.</dd></div><div><dt>Voice &amp; reception tone</dt><dd>Explore voice options, greetings and a tone that suits your audience.</dd></div><div><dt>Your business context</dt><dd>Shape the information and welcome around your setting, occasion and guests.</dd></div></dl><p class="ya-small-note">Tailored avatar design, voice options and development are confirmed in your quotation. This is not an instant avatar editor.</p><div class="ya-actions"><a class="ya-button ya-button--gold" href={contact}>Discuss Your Custom Avatar</a></div></div>
+    </div>
+  </section>
+  <section class="ya-section ya-boundary" aria-labelledby="arrival-title">
+    <div class="ya-heading"><span class="ya-eyebrow">From arrival to welcome</span><h2 id="arrival-title">A smoother beginning.<br /><span>A clear next step.</span></h2><p class="ya-lead">A connected reception journey, with people in control and registration records at the center.</p></div>
+    <ol class="ya-arrival" role="list">{arrival.map(([title,body,path])=><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={path}/></svg><h3>{title}</h3><p>{body}</p></li>)}</ol>
+    <p class="ya-safety-note">A spoken welcome follows the trusted registration result. Conversation and verification have different responsibilities.</p>
+  </section>
+
+  <section class="ya-screen-section" aria-labelledby="interface-title">
+    <div class="ya-section ya-boundary">
+      <div class="ya-showcase-heading"><div class="ya-heading"><span class="ya-eyebrow">The experience, on screen</span><h2 id="interface-title">One host.<br /><span>Room to adapt.</span></h2><p>Explore YourAI's portrait and landscape receptionist interfaces. The screen keeps Yumi central while making check-in choices easy to find.</p></div><div class="ya-view-switch" role="group" aria-label="Choose interface view" data-ya-switch hidden><button type="button" aria-pressed="true" aria-controls="ya-landscape" data-ya-select="landscape">Landscape</button><button type="button" aria-pressed="false" aria-controls="ya-portrait" data-ya-select="portrait">Portrait</button></div></div>
+      <div class="ya-gallery">
+        <figure id="ya-landscape" class="ya-screen-frame" data-ya-view="landscape"><div class="ya-frame-bar" aria-hidden="true"><span>YourAI</span><span>Reception interface · landscape</span></div><Image src={landscapeUI} alt="Actual landscape YourAI receptionist interface with Yumi beside Scan my QR code and Type my registered name controls" width={1440} widths={[640,960,1440,1760]} sizes="(max-width: 760px) calc(100vw - 40px), min(1200px, calc(100vw - 96px))" format="webp" quality={88} loading="lazy" /><figcaption>Landscape receptionist interface. Screenshot, not a live check-in session.</figcaption></figure>
+        <figure id="ya-portrait" class="ya-screen-frame ya-screen-frame--portrait" data-ya-view="portrait" hidden><div class="ya-frame-bar" aria-hidden="true"><span>YourAI</span><span>Portrait</span></div><Image src={portraitUI} alt="Actual portrait YourAI receptionist interface showing Yumi, Tap to talk, QR scanning and registered-name entry" width={600} widths={[320,450,600]} sizes="(max-width: 760px) calc(100vw - 40px), 410px" format="webp" quality={88} loading="lazy" /><figcaption>Portrait receptionist interface. Screenshot controls are not interactive here.</figcaption></figure>
+      </div>
+      <noscript><p class="ya-small-note">Both interface views are shown below each other when JavaScript is unavailable.</p></noscript>
+      <div class="ya-screen-caption"><p><strong>Tap to talk.</strong> Begin a conversation.</p><p><strong>Scan a pass.</strong> Check a registration.</p><p><strong>Use a name.</strong> Keep an alternative available.</p></div>
+    </div>
+  </section>
+
+  <section class="ya-section ya-boundary ya-staff" aria-labelledby="staff-title">
+    <div class="ya-heading"><span class="ya-eyebrow">Behind every welcome</span><h2 id="staff-title">Your team.<br /><span>Still in control.</span></h2><p class="ya-lead">A guest-facing host, supported by an authorized staff workspace.</p><ul class="ya-feature-list"><li><strong>Staff sign-in</strong><span>Access for authorized team members.</span></li><li><strong>Registration management</strong><span>Create, view, edit and delete guest registrations.</span></li><li><strong>Verification visibility</strong><span>See registration verification status and prepare downloadable QR passes.</span></li></ul></div>
+    <figure class="ya-staff-wireframe" data-placeholder="staff-dashboard"><div class="ya-wireframe-top"><span>Staff workspace</span><span>Illustrative layout</span></div><div class="ya-wireframe-body" aria-hidden="true"><div class="ya-wireframe-sidebar"><i></i><i></i><i></i><i></i></div><div class="ya-wireframe-content"><div class="ya-wireframe-title"><span>Registration overview</span><i></i></div><div class="ya-wireframe-metrics"><span>Registrations<b></b></span><span>Verification status<b></b></span></div><div class="ya-wireframe-table"><div><span>Guest record</span><span>Status</span></div>{[1,2,3,4].map(()=> <div><i></i><i></i></div>)}</div></div></div><figcaption>Staff dashboard screenshot to follow. This wireframe explains the workspace; it is not a captured product screen.</figcaption></figure>
+  </section>
+
+  <section class="ya-config-wrap" aria-labelledby="business-title">
+    <div class="ya-section ya-boundary">
+      <div class="ya-config-heading"><div class="ya-heading"><span class="ya-eyebrow">Your context, thoughtfully considered</span><h2 id="business-title">Your business.<br /><span>Your way of welcoming.</span></h2></div><p class="ya-lead">An event welcome and a business reception have different needs. We start with yours, then agree on the right information, presentation and check-in flow.</p></div>
+      <div class="ya-config-grid"><article><h3>Information with a purpose</h3><p>Approved answers and reception instructions tailored to what your guests need to know.</p></article><article><h3>A considered guest journey</h3><p>Greetings, registration steps and recovery guidance shaped around the occasion.</p></article><article><h3>A scope you can understand</h3><p>Confirm avatar work, setup, usage, equipment and validation in your proposal and quotation.</p></article></div>
+      <div class="ya-process" aria-label="Quotation process"><span>Discuss your needs</span><i aria-hidden="true"></i><span>Agree on the scope</span><i aria-hidden="true"></i><span>Configure &amp; validate</span></div>
+    </div>
+  </section>
+
+  <section class="ya-section ya-boundary ya-faq" aria-labelledby="questions-title">
+    <div class="ya-heading"><span class="ya-eyebrow">Before we begin</span><h2 id="questions-title">A few useful<br /><span>answers.</span></h2><p>A clear picture of what works today, and what belongs in your quotation.</p></div><div class="ya-faq-list">{questions.map(([question,answer])=><details><summary>{question}<span aria-hidden="true"></span></summary><p>{answer}</p></details>)}</div>
+  </section>
+
+  <section class="ya-final" aria-labelledby="quotation-title"><div class="ya-boundary"><span class="ya-eyebrow">Make your first impression count</span><h2 id="quotation-title">Let's shape<br /><span>your welcome.</span></h2><p class="ya-lead">See YourAI in a client presentation. Tell us about your business, your guests and the experience you want to create.</p><div class="ya-actions"><a class="ya-button ya-button--gold" href={contact}>Request a Quotation</a><a class="ya-button ya-button--outline" href={contact}>Request a Demonstration</a></div><p class="ya-small-note">Tailored scope. Quotation-based pricing. A conversation before a commitment.</p></div></section>
+  <script>import '../scripts/yourai-receptionist';</script>
+</YourAILayout>

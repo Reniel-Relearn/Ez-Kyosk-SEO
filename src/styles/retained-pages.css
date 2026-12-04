@@ -31,3 +31,11 @@ body[data-retained-page] .legal-content {
 body[data-retained-page] .legal-content > * { max-width: 960px; }
 body[data-retained-page] .legal-content section { padding-block: 28px; }
 body[data-retained-page] .legal-content p { max-width: none; }
+/* Public direct-email contact until the separate verified form release. */
+.contact-email-wrap>p{margin-top:20px}
+.contact-email-address{display:inline-flex;min-height:44px;align-items:center;margin-top:8px;color:var(--blue);font-size:clamp(20px,2vw,26px);font-weight:700;overflow-wrap:anywhere}
+.contact-email-wrap .hero-actions{margin-top:24px}
+.contact-email-help{font-size:14px;color:var(--text-muted);max-width:60ch}
+.contact-email-wrap h3{font-size:20px;line-height:1.35;margin-top:28px}
+.contact-email-list{padding-left:22px;margin-top:14px;color:var(--text-muted)}
+.contact-email-list li+li{margin-top:8px}

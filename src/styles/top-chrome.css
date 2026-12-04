@@ -1,0 +1,11 @@
+/* One continuous opening background; the sticky header keeps its glass on scroll. */
+body{--site-header-height:92px}
+.js body[data-at-page-top='true'] .site-header{background:transparent}
+/* Home already extends its original gradient behind the header in home-hero.css. */
+body .page-hero{overflow:visible}
+body .page-hero::before{top:calc(-1 * var(--site-header-height))}
+body :is(.about-prototype-hero,.yourai-hero){position:relative;isolation:isolate;background:none}
+.about-prototype-hero::before,.yourai-hero::before{content:'';position:absolute;inset:calc(-1 * var(--site-header-height)) 0 0;z-index:-1;pointer-events:none}
+.about-prototype-hero::before{background:linear-gradient(125deg,var(--blue-tint),var(--page) 80%)}
+.yourai-hero::before{background:linear-gradient(125deg,var(--blue-tint),var(--page) 75%)}
+@media(max-width:980px){body{--site-header-height:82px}}

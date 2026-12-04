@@ -77,7 +77,13 @@ export async function collectPhase2Preservation(){
     // Retired Hero derivatives are no longer emitted by Astro. Keep their exact
     // pre-revision bytes archived and checked against the unchanged golden hash.
     const oldHero=file.match(/^dist\/_astro\/(hero-kiosk-transparent-v3\.BE9si6ci_(?:Z157wo7|Z2lKoEI|Z25QlHy)\.webp)$/);
-    assets.push([file,hash(await readFile(oldHero?`assets/archive/${oldHero[1]}`:(buildPaths.currentAssetPaths.get(file)||file)))]);
+    let bytes=await readFile(oldHero?`assets/archive/${oldHero[1]}`:(buildPaths.currentAssetPaths.get(file)||file));
+    // 4 December owner approval: remove only the shared header's horizontal border.
+    // Compare every other global style byte against the unchanged golden fixture.
+    if(file==='src/styles/global.css') bytes=Buffer.from(bytes.toString('utf8').replace(
+      /(^\.site-header\{[^\r\n]*?)border-bottom:0;/m,
+      '$1border-bottom:1px solid var(--line);'));
+    assets.push([file,hash(bytes)]);
   }
   // The owner-approved section swap changes reading order, not image markup or pixels.
   return {baseline:'e6495cda963b6b2371eda2186fc7aafb25fa3a8e',sections,imageMarkup:hash(JSON.stringify(artwork.sort())),assets:hash(JSON.stringify(assets)),assetCount:assets.length};

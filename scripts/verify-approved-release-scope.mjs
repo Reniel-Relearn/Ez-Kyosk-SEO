@@ -1,0 +1,18 @@
+import {execFileSync} from 'node:child_process';
+import {readFile,access} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const main='b40434e',approved='264b18d';
+const allowed=new Set(['src/components/HomeAbout.astro','src/data/company.ts','src/data/navigation.ts','src/layouts/Layout.astro','src/layouts/YourAIReceptionistLayout.astro','src/pages/about-us.astro','src/pages/about.astro','src/pages/offers.astro','src/pages/yourai.astro','src/pages/contact.astro','src/pages/privacy.astro','src/scripts/header-surface.ts','src/scripts/yourai-receptionist.ts','src/styles/about-us.css','src/styles/global.css','src/styles/offers.css','src/styles/top-chrome.css','src/styles/yourai-receptionist.css','src/styles/retained-pages.css','assets/YOURAI-logo.png','assets/yourai-host-master-approved.png','assets/yourai-kiosk-ui.png','assets/yourai-destop-ui.png']);
+const changed=execFileSync('git',['diff','--name-only',main,'--','src','assets','public','.github','package.json','package-lock.json','astro.config.mjs'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(Boolean);
+for(const path of changed)assert.ok(allowed.has(path),'unapproved change: '+path);
+for(const path of ['src/pages/index.astro','src/pages/articles.astro','src/styles/benefits.css','src/data/offers.mjs','.github/workflows/deploy-pages.yml','src/lib/searchPolicy.mjs','package.json','package-lock.json'])assert.deepEqual(await readFile(path),execFileSync('git',['show',main+':'+path]),'published baseline preserved: '+path);
+for(const path of ['src/pages/yourai.astro','src/styles/yourai-receptionist.css','src/scripts/yourai-receptionist.ts','src/pages/offers.astro','src/styles/offers.css','src/data/navigation.ts','src/scripts/header-surface.ts','src/styles/top-chrome.css'])assert.deepEqual(await readFile(path),execFileSync('git',['show',approved+':'+path]),'approved prototype content preserved: '+path);
+for(const path of ['assets/YOURAI-logo.png','assets/yourai-host-master-approved.png','assets/yourai-kiosk-ui.png','assets/yourai-destop-ui.png'])assert.equal(createHash('sha256').update(await readFile(path)).digest('hex'),createHash('sha256').update(execFileSync('git',['show',approved+':'+path],{maxBuffer:5*1024*1024})).digest('hex'),'approved source asset preserved: '+path);
+for(const path of ['src/pages/our-products.astro','src/components/PrototypeNotice.astro','src/lib/yourai-cart.mjs','src/scripts/yourai-ordering.ts','src/styles/yourai.css','workers/inquiries/src/index.mjs'])await assert.rejects(access(path),'prototype experiments/form backend excluded: '+path);
+const layout=await readFile('src/layouts/Layout.astro','utf8');
+assert.ok(!/prototypeReview|PrototypeNotice/.test(layout),'no unconditional prototype guard/notice');
+assert.ok(layout.includes('searchIndexingEnabled(')&&layout.includes('pageIsIndexable('),'explicit search policy retained');
+const workflow=await readFile('.github/workflows/deploy-pages.yml','utf8');
+assert.ok(workflow.includes("PUBLIC_SEARCH_INDEXING_ENABLED: 'false'")&&workflow.includes("PUBLIC_FORM_ENDPOINT: ''"),'actual deployment keeps indexing and sending off');
+console.log('Passed: scoped release, baseline Home/prices/assets/config, approved YourAI design/teaser, explicit search gate and excluded prototype/form experiments.');
