@@ -14,27 +14,27 @@ December 4, 2026 · Asia/Manila. Owner approved preparing the release locally, f
 ## Release A — design, not automatic inquiry collection
 
 ### A1. Consolidate approved design
-- [ ] Preserve current Home/order/native interfaces/industries/journey/Benefits/prices/assets.
-- [ ] Bring over Home About's single Learn more button, dedicated `/about-us/`, header/footer destination and `/about/` compatibility link.
-- [ ] Bring over package-placeholder removal and unchanged YourAI pricing teaser with Explore YourAI link.
-- [ ] Bring over the isolated premium AI Receptionist page, four approved assets and dedicated layout/style/viewer only.
-- [ ] Bring over the final border/background-band fixes without prototype notice offsets.
-- [ ] Exclude discarded navigation/product experiments, unused cart model/script/styles, `/our-products/`, review notices, unused cover and unrelated files.
+- [x] Preserve current Home/order/native interfaces/industries/journey/Benefits/prices/assets.
+- [x] Bring over Home About's single Learn more button, dedicated `/about-us/`, header/footer destination and `/about/` compatibility link.
+- [x] Bring over package-placeholder removal and unchanged YourAI pricing teaser with Explore YourAI link.
+- [x] Bring over the isolated premium AI Receptionist page, four approved assets and dedicated layout/style/viewer only.
+- [x] Bring over the final border/background-band fixes without prototype notice offsets.
+- [x] Exclude discarded navigation/product experiments, unused cart model/script/styles, `/our-products/`, review notices, unused cover and unrelated files.
 
 ### A2. Remove review-only behavior safely
-- [ ] Remove prototype banner components and hardcoded global prototypeReview switch. Keep production indexing governed by the existing explicit flag, false in deployment.
-- [ ] Replace the YourAI footer's local-review disclaimer with a public-appropriate description; retain true product status, screenshot/illustration labels, service limits and quotation boundaries.
-- [ ] Decouple the dedicated About page's generic styles from the old prototype stylesheet name; preserve its layout.
-- [ ] Expose a public email Contact path to `info@ezkyosk.com`; no inactive submit button, fake success or unapproved live endpoint. Explain mailto opens the visitor's email application and requires them to send.
-- [ ] Make Privacy describe current direct email inquiries/hosting, not a fake active web form. Use confirmed Ez Kyosk PH identity, privacy email, purpose and six-month review/twelve-month deletion rule. Provider retention/deletion administration remains a release-B review item, not an invented legal compliance guarantee.
-- [ ] Keep `PUBLIC_FORM_ENDPOINT` empty and do not include Worker/Brevo changes or keys in Release A.
+- [x] Remove prototype banner components and hardcoded global prototypeReview switch. Keep production indexing governed by the existing explicit flag, false in deployment.
+- [x] Replace the YourAI footer's local-review disclaimer with a public-appropriate description; retain true product status, screenshot/illustration labels, service limits and quotation boundaries.
+- [x] Decouple the dedicated About page's generic styles from the old prototype stylesheet name; preserve its layout.
+- [x] Expose a public email Contact path to `info@ezkyosk.com`; no inactive submit button, fake success or unapproved live endpoint. Explain mailto opens the visitor's email application and requires them to send.
+- [x] Make Privacy describe current direct email inquiries/hosting, not a fake active web form. Use confirmed Ez Kyosk PH identity, privacy email, purpose and six-month review/twelve-month deletion rule. Provider retention/deletion administration remains a release-B review item, not an invented legal compliance guarantee.
+- [x] Keep `PUBLIC_FORM_ENDPOINT` empty and do not include Worker/Brevo changes or keys in Release A.
 
 ### A3. Verification and local handoff
-- [ ] Update build assertions for public presentation, source isolation, direct-email Contact and flag-controlled search policy. Test-only indexing enabled case must not become the deploy setting.
-- [ ] Keep `/yourai/` and `/about-us/` noindex until the separate search-launch approval; no eligibility-list change in this release.
-- [ ] Run root/subpath/configuration matrix, protected assets, unit/source scope checks and responsive/accessibility/browser tests.
-- [ ] Verify no review notices, hidden prototype routes, dead inquiry forms, new horizontal bands or unapproved network requests.
-- [ ] Commit scoped milestones locally, provide separate release preview and wait for owner review. Original prototype remains at port 4350.
+- [x] Update build assertions for public presentation, source isolation, direct-email Contact and flag-controlled search policy. Test-only indexing enabled case must not become the deploy setting.
+- [x] Keep `/yourai/` and `/about-us/` noindex until the separate search-launch approval; no eligibility-list change in this release.
+- [x] Run root/subpath/configuration matrix, protected assets, unit/source scope checks and responsive/accessibility/browser tests.
+- [x] Verify no review notices, hidden prototype routes, dead inquiry forms, new horizontal bands or unapproved network requests.
+- [x] Commit scoped milestones locally, provide separate release preview and wait for owner review. Original prototype remains at port 4350.
 
 ### A4. Publication gate (not authorized by local preparation)
 After approval: push focused release branch, open PR, pass CI, inspect diff, merge to main and monitor existing Pages workflow. Verify www/apex HTTPS, Home/About Us/YourAI/Offers/Contact, images and mobile. Report deployment/PR links and previous commit rollback target. No DNS/hosting migration is expected.
@@ -57,3 +57,7 @@ Separately approve crawl eligibility, sitemap, canonicals and indexing flag; exc
 ## Completion definition
 
 This task finishes at **A3 local review**, not deployment. Later publication and inquiry testing require their recorded approvals/human steps. No production state is changed by preparing this branch.
+
+## A3 completed locally — publication review pending
+
+Release preview: http://127.0.0.1:4352/ (YourAI `/yourai/`, Contact `/contact/`, Privacy `/privacy/`). See [the local handoff](APPROVED_WEBSITE_RELEASE_REVIEW.md). Six builds, three policy unit tests, 72 protected assets, source/approved-asset audit, 100 responsive/theme layouts, 29 accessibility scans and 60 header pixel/scroll cases passed. Contact/Privacy visuals inspected. No production state changed; A4 and Releases B/C remain pending their approvals and human steps.
