@@ -31,6 +31,22 @@ Registered `cloudflare` MCP at `https://mcp.cloudflare.com/mcp`, preserving the 
 
 ## B2 — owner authentication and disabled Worker
 
+### December 4 approved deployment preflight — human prerequisite
+
+Owner approved deploying the disabled Worker. The authenticated Cloudflare account currently lists **no Workers**, so no existing Worker will be overwritten and no deployed rate-limit binding conflicts with namespace `1001` were found. The account's Workers subdomain lookup returned error `10007`: no `workers.dev` subdomain exists. Cloudflare's response explicitly directs the owner to open **Workers & Pages** for the first time to initialize it. No deploy command was run, no remote Worker was created and no website/DNS/email settings changed.
+
+**Immediate owner action:** in the already authenticated browser, open https://dash.cloudflare.com/?to=/:account/workers/workers-and-pages . If asked, complete the free Workers onboarding/subdomain setup only. Do not connect a Git repository, import the website, transfer DNS, buy a domain, choose a paid plan or enter API secrets. Report when the Workers & Pages overview is accessible. The existing approval still applies; after this prerequisite is confirmed, resume the disabled deployment and verify its endpoint before secret entry.
+
+Following the Wrangler skill, pinned `wrangler@4.171.0` in a separate backend `workers/inquiries/package.json` and lockfile; the website's package and lockfile are unchanged. Local dependency install and `npm run check:package` passed, with disabled sending, blank sender and the expected rate binding. All 54 mock tests passed again. Observability remains off per the approved privacy gate, despite the production best-practices recommendation for logs/traces; access, retention and sampling must be reviewed before live inquiry activation. No queue or new storage was added.
+
+For any future login, avoid automatically opening the default browser:
+
+```powershell
+npx.cmd --yes wrangler@4.171.0 login --device --browser=false
+```
+
+Open only the fresh terminal-generated Cloudflare verification URL in the browser/profile already signed in, and privately enter the displayed device code. Keep the terminal running until success. An existing session does not guarantee that Cloudflare will skip MFA; use a configured authenticator or security key when required. Recovery codes are single-use emergency access, not a routine authentication method. No current re-login is needed. [Login options](https://developers.cloudflare.com/workers/wrangler/commands/general/#login), [2FA and backup codes](https://developers.cloudflare.com/fundamentals/user-profiles/2fa/).
+
 1. Owner confirms in Brevo that transactional sending is allowed and `info@ezkyosk.com` remains a verified sender. Share status only, not API key screenshots.
 2. If Wrangler is not authenticated, open a local terminal and run:
 

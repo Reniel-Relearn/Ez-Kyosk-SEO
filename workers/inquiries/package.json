@@ -1,0 +1,13 @@
+{
+  "name": "ezkyosk-inquiries",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test handler.test.mjs",
+    "check:package": "wrangler deploy --dry-run --config wrangler.jsonc --outdir ../../artifacts/inquiry-worker-dry-run",
+    "deploy": "wrangler deploy --config wrangler.jsonc"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}
