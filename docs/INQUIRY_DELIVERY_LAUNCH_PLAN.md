@@ -2,7 +2,7 @@
 
 December 4, 2026 · Asia/Manila. Branch `feat/inquiry-delivery-preparation`, worktree `inquiry-delivery-preparation`, based on published design commit `b4bb042`.
 
-**Current status:** B2 disabled deployment and B3 owner secret entry complete; B4 local form/Privacy implementation and verification complete, awaiting owner review. Form: http://127.0.0.1:4353/contact/ ; Privacy: http://127.0.0.1:4353/privacy/ . Backend remains disabled at https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry . Account-level Brevo sending and actual delivery are still unverified. This is not public form activation. See [the review handoff](INQUIRY_FORM_LOCAL_REVIEW.md). Earlier preparation/preflight records below are historical.
+**Current status:** B2 disabled deployment and B3 owner secret entry complete; B4 local form/Privacy implementation, verification and owner local review complete. Owner confirmed “Review done, continue” on December 4. Form: http://127.0.0.1:4353/contact/ ; Privacy: http://127.0.0.1:4353/privacy/ . Backend remains disabled at https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry . Account-level Brevo sending and actual delivery are still unverified. Operations/provider settings and bounded real-test authorization remain next; this is not public form activation. See [the review handoff](INQUIRY_FORM_LOCAL_REVIEW.md). Earlier preparation/preflight records below are historical.
 
 ## Current facts and boundaries
 
@@ -112,6 +112,17 @@ Next: owner reviews layout/copy and processing notice. Then agree on a protected
 5. Obtain owner approval for harmless controlled live tests. Do not silently activate the public form for testing.
 
 ## B5 — controlled real acceptance
+
+### December 4 — local review accepted; remaining human decisions
+
+Read-only Worker settings recheck: `ENABLE_INQUIRIES=false`, sender unset, both `BREVO_API_KEY` and `TURNSTILE_SECRET_KEY` present as encrypted Secret bindings. No sending, remote configuration change, secret retrieval or frontend publication occurred.
+
+- Confirm the responsible person for inbox delivery checks, Brevo failures, privacy requests and manual correspondence deletion. Proposed launch cadence: daily during the first week and after a release; ongoing cadence remains an owner decision. The already-approved six-/twelve-month mailbox policy is unchanged.
+- In Brevo, review **Settings → Transactional emails → Retention rules**. Proposed for the website's verified sender only: one-month log retention and **Never store previews**, subject to owner approval and availability in this account. Do not apply account-wide changes blindly: log-retention changes are retroactive and may permanently delete older records. Preview changes affect future messages only. Record actual saved settings, not assumptions. [Brevo retention documentation](https://help.brevo.com/hc/en-us/articles/4415743225746-Configure-a-custom-retention-period-for-your-transactional-logs-and-email-previews).
+- Review authorized account access and unnecessary tracking before activation. Do not promise that a tracking-disable option exists on this account's plan or that provider backups follow the mailbox policy.
+- Obtain explicit authorization for a maximum of one harmless initial notification to `info@ezkyosk.com`, with no customer information, autoresponder or automatic retry. Agree on a protected test method first; real Turnstile hostname/action and Origin validation must remain enforced. Public Contact remains direct-email during the prepublication check. Additional sends, temporary enabling and rollback must be included in the agreed test procedure, not inferred from local review.
+
+No operational owner, retention-setting change, scheduled reminder or delivery result is claimed completed by this checkpoint.
 
 With authorization, enable controlled testing; test actual Turnstile hostname/action, fixed recipient and unique reference. Verify Brevo acceptance **and actual GoDaddy inbox/spam receipt**. Owner replies and confirms Reply-To routes correctly; inspect authentication results without exposing private message contents. Provider acceptance is not inbox delivery. Ambiguous failures are not automatically retried.
 

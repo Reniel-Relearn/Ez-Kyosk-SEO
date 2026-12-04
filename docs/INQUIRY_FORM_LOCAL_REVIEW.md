@@ -4,6 +4,8 @@ December 4, 2026 · Asia/Manila. Branch `feat/inquiry-delivery-preparation`. Loc
 
 ## Review links
 
+**Owner review completed — December 4, 2026:** the owner confirmed “Review done, continue.” Local layout/copy review is complete. This does not approve public activation or establish provider-retention settings, monitoring ownership or real delivery acceptance. Read-only remote verification after this confirmation found sending disabled, the sender unset, and both required credentials present as Secret bindings; no private values were retrieved.
+
 - Form: http://127.0.0.1:4353/contact/
 - Privacy draft: http://127.0.0.1:4353/privacy/
 - Existing site context: http://127.0.0.1:4353/
@@ -33,7 +35,7 @@ Reports live in ignored `artifacts/` directories. No real delivery, actual token
 
 ## Still required before public activation
 
-1. Owner reviews and approves this local layout/copy.
+1. **Complete:** owner reviewed the local layout/copy and confirmed continuation on December 4.
 2. Confirm operational responsibility for inbox/Brevo failures/privacy requests, initial monitoring cadence, provider record retention/access, unnecessary tracking and manual review/deletion procedure.
 3. Explicitly approve a controlled harmless live test. Agree on its isolated method before enabling anything; the production hostname/origin checks must not be bypassed simply to test on localhost.
 4. Verify Brevo acceptance **and actual GoDaddy receipt**, Reply-To and authentication. API-key permission alone does not prove account-level sending activation. If activation is missing, follow Brevo support's legitimate review process rather than bypass it.
