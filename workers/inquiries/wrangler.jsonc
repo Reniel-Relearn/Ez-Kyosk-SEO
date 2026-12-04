@@ -3,6 +3,8 @@
   "name": "ezkyosk-inquiries",
   "main": "src/index.mjs",
   "compatibility_date": "2026-12-02",
+  // Required before 2026-12-22 for our fail-closed provider fetch requests.
+  "compatibility_flags": ["fetch_redirect_error"],
   "workers_dev": true,
   "vars": {
     "ENABLE_INQUIRIES": "false",
