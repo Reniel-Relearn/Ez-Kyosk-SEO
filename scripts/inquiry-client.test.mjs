@@ -2,7 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { inquiryConfiguration, turnstileSiteKey, inquiryEndpoint } from '../src/lib/inquiryConfig.mjs';
-import { sendInquiry } from '../src/scripts/contact-form.mjs';
+import { sendInquiry, verificationFailureMessage } from '../src/scripts/contact-form.mjs';
+
+test('verification diagnostics expose only a six-digit public error code', () => {
+  assert.ok(verificationFailureMessage('600010').includes('Error code: 600010.'));
+  for (const value of [undefined, 'private-details', '<script>unsafe</script>', '1234567']) {
+    assert.equal(verificationFailureMessage(value), 'The security check is unavailable. Please retry it or use the email link below.');
+  }
+});
 
 const configured = {
   PUBLIC_FORM_ENDPOINT: inquiryEndpoint,
@@ -67,11 +74,13 @@ test('network failure, malformed JSON and timeout remain uncertain, not rejected
   }
 });
 
-test('Pages deployment stays endpoint-disabled; no frontend secrets or auto-enabled flags', async () => {
+test('Pages deployment has explicit approved launch flags, no frontend secrets or review switch', async () => {
   const workflow = await readFile('.github/workflows/deploy-pages.yml', 'utf8');
-  assert.ok(workflow.includes("PUBLIC_FORM_ENDPOINT: ''"));
-  assert.ok(!workflow.includes("PUBLIC_INQUIRIES_ENABLED: 'true'"));
-  assert.ok(!workflow.includes("PUBLIC_INQUIRY_PRIVACY_APPROVED: 'true'"));
+  assert.ok(workflow.includes('PUBLIC_FORM_ENDPOINT: https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry'));
+  assert.ok(workflow.includes("PUBLIC_INQUIRIES_ENABLED: 'true'"));
+  assert.ok(workflow.includes("PUBLIC_INQUIRY_PRIVACY_APPROVED: 'true'"));
+  assert.ok(workflow.includes("PUBLIC_SEARCH_INDEXING_ENABLED: 'false'"));
+  assert.ok(!workflow.includes('BREVO_API_KEY') && !workflow.includes('TURNSTILE_SECRET_KEY'));
   const contact = await readFile('src/pages/contact.astro', 'utf8');
   assert.ok(!contact.includes('BREVO_API_KEY')); assert.ok(!contact.includes('TURNSTILE_SECRET_KEY'));
   assert.ok(!workflow.includes('INQUIRY_LOCAL_REVIEW:'));

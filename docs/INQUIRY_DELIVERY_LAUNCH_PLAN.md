@@ -2,7 +2,7 @@
 
 December 4, 2026 · Asia/Manila. Branch `feat/inquiry-delivery-preparation`, worktree `inquiry-delivery-preparation`, based on published design commit `b4bb042`.
 
-**Current status:** B2/B3 complete; B4 local review accepted; B5 provider-only delivery accepted by Brevo and **owner-confirmed in inbox** on December 4. Owner accepted monitoring responsibility and reports completing the proposed Brevo retention settings. Real Turnstile/form acceptance, visitor Reply-To, authentication review and public activation remain pending. Form: http://127.0.0.1:4353/contact/ ; Privacy: http://127.0.0.1:4353/privacy/ . Production backend remains disabled at https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry . No inquiry branch push, public activation or website deployment occurred. See [the review handoff](INQUIRY_FORM_LOCAL_REVIEW.md). Earlier preparation/preflight records below are historical.
+**Current status:** owner explicitly approved direct production deployment on December 4 after the private real-widget test failed. The corrected production Worker is enabled and its six rejection/CORS checks passed. The Pages workflow in this release enables the real Contact form and corresponding Privacy notice. **Normal-browser Turnstile/form acceptance, visitor Reply-To and authentication review are still pending**; release configuration is not a claim those tests passed. Provider-only delivery previously reached the owner's inbox. See B6 for the exact Worker version, deployment/rollback procedure and next human test. The `4353` local preview remains no-send. Earlier preparation/preflight records below are historical.
 
 ## Current facts and boundaries
 
@@ -173,7 +173,22 @@ Return sending to disabled if review is incomplete. No automated loss-recovery o
 
 ## B6 — public activation approval, release and rollback
 
-Only after real acceptance and Privacy review, obtain activation approval, publish a focused PR and configure the public endpoint/explicit frontend flags. Deploy and repeat one consented live submission/reply. Keep search indexing off. Document actual status and close only independently verified issue scope.
+### December 4 — approved direct production release
+
+Owner asked to deploy directly to `www.ezkyosk.com` and test in their ordinary browser; the trade-off that real visitors could encounter the form before the first complete live acceptance test was explained. Owner replied **Okay, proceed**. This explicitly supersedes the earlier test-before-activation gate and the proposed temporary verification page. No temporary public test page is being published. The failed private-browser result remains failed, not waived into a passing test.
+
+- Backend deployed with pinned Wrangler 4.171.0, the existing account and `workers/inquiries/wrangler.jsonc`, explicit public configuration overrides `ENABLE_INQUIRIES:true` and `SENDER_EMAIL:info@ezkyosk.com`, strict mode and automatic configuration disabled. Production entry point remains `src/index.mjs`, never a probe/session wrapper.
+- **Enabled Worker version:** `4c0c92f6-2adf-4f3e-a04b-7b5314d6e241` at 100%. Read-only settings verified the flag `fetch_redirect_error`, fixed sender and both existing encrypted secrets. No secret values were retrieved or supplied through CLI arguments.
+- **Captured disabled rollback version:** `f0522717-fbf4-409b-b190-324b07b3d24b`. Commands are in `workers/inquiries/README.md`. Rollback does not erase correspondence/provider records.
+- Six live safety checks passed: missing/foreign Origin, GET and JSON submissions rejected, allowed preflight, and otherwise-valid harmless fields rejected without a verification token. They make no legitimate email request and do not prove real Turnstile acceptance.
+- The owner-approved Pages workflow has explicit endpoint, inquiries-enabled and Privacy-approved flags. Source/runtime defaults remain off for unconfigured builds. Removing the inquiry-enabled flag restores direct email; retaining Privacy approval preserves the notice for earlier online processing.
+- **72 unit/regression tests**, five inquiry builds including rollback, and **14 responsive/theme layouts with four sampled WCAG scans** passed for this final code. Browser provider responses were mocked. No unrelated website assets, navigation, pricing, DNS, mail routing or search-indexing setting changed.
+- Public verification failures now display only a validated six-digit error code, never arbitrary callback details, credentials or a verification token. Direct email and no-JavaScript fallback remain.
+- Observability remains off under the existing privacy decision; no new request/body logging, traces, queue, database, auto-responder or automatic retry was added. Owner performs inbox/Brevo failure monitoring; no automatic alert or reminder is claimed.
+
+Frontend publication is performed through the inquiry branch PR, passing GitHub checks and the existing Pages workflow. The final PR comment/Actions deployment records the published commit and result. After publication, the owner opens **https://www.ezkyosk.com/contact/** in an ordinary browser (not the Playwright test window), uses harmless details and an email they control, completes real verification and clicks Send inquiry once. Confirm accepted reference, inbox receipt, Reply-To destination and authentication status without posting message contents or credentials. If verification or delivery fails, stop repeated submissions, diagnose the displayed code and restore direct email/disable sending as appropriate.
+
+Earlier intended sequence (superseded by the owner's direct-deploy approval above): only after real acceptance and Privacy review, obtain activation approval, publish a focused PR and configure the public endpoint/explicit frontend flags. Search indexing remains off. Close only independently verified issue scope; no issue closure is authorized or claimed by this release.
 
 Rollback: disable backend sending, remove frontend activation flags/endpoint and redeploy the approved direct-email Contact experience. Preserve accurate Privacy for data already processed. Disabling is not deletion. No DNS changes or cancellation of the working mailbox.
 

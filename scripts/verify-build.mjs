@@ -478,6 +478,10 @@ if(inquiry.showForm){
   assert.ok(!/<form\b|<input\b|<textarea\b/.test(contact),'inactive production keeps direct email, not a disabled form');
   assert.ok(contact.includes('mailto:info@ezkyosk.com')&&contact.includes('Review your message and send it there'),'honest direct email inquiry path');
   assert.ok(!contact.includes('Local review:')&&!pages.get('/privacy/').includes('Local-review draft:'),'no local draft on default public build');
+  if(inquiry.privacyApproved){
+    assert.ok(pages.get('/privacy/').includes('data-inquiry-privacy'),'rollback preserves online processing notice');
+    assert.ok(pages.get('/privacy/').includes('earlier online inquiries'),'rollback describes earlier processing');
+  }
 }
 for(const html of pages.values())assert.ok(!/Local prototype review|Design review only|This local-review form|prototype-review-notice/.test(html),'no website review notices');
 assert.ok(pages.get('/privacy/').includes('six months after the last exchange')&&pages.get('/privacy/').includes('within twelve months'),'approved inquiry retention');

@@ -24,8 +24,11 @@ jobs:
       SITE_URL: https://www.ezkyosk.com
       PUBLIC_SEARCH_INDEXING_ENABLED: 'false'
       PUBLIC_CONTACT_EMAIL: info@ezkyosk.com
-      # Phase C must not activate real form delivery.
-      PUBLIC_FORM_ENDPOINT: ''
+      # Owner-approved coordinated inquiry launch, December 4, 2026.
+      # Removing either approval flag restores the direct-email page.
+      PUBLIC_FORM_ENDPOINT: https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry
+      PUBLIC_INQUIRIES_ENABLED: 'true'
+      PUBLIC_INQUIRY_PRIVACY_APPROVED: 'true'
     steps:
       - name: Check out the review branch
         uses: actions/checkout@v4

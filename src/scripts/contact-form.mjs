@@ -31,6 +31,12 @@ export const failureMessages = {
   submission_unconfirmed: 'We couldn’t confirm your submission. It may have been received. Please email info@ezkyosk.com if needed. Your details have been kept.',
 };
 
+export function verificationFailureMessage(code) {
+  const value = String(code || '');
+  const reference = /^\d{6}$/.test(value) ? ` Error code: ${value}.` : '';
+  return `The security check is unavailable.${reference} Please retry it or use the email link below.`;
+}
+
 // Separately testable without sending email. Never retries automatically.
 export async function sendInquiry(endpoint, data, { fetchImpl = globalThis.fetch, timeoutMs = 25000 } = {}) {
   const controller = new AbortController();
@@ -82,6 +88,7 @@ export function initContactForm(form) {
     const nextState = `${size}:${theme}`;
     if (!force && nextState === renderState) return;
     renderState = nextState;
+    delete host.dataset.turnstileError;
     const current = ++generation;
     token = '';
     setVerification('Loading the security check…');
@@ -105,9 +112,11 @@ export function initContactForm(form) {
           if (current !== generation) return;
           token = ''; setVerification('The security check timed out. Please retry it.', true);
         },
-        'error-callback': () => {
+        'error-callback': code => {
           if (current !== generation) return false;
-          token = ''; setVerification('The security check is unavailable. Please retry it or use the email link below.', true);
+          token = '';
+          if (/^\d{6}$/.test(String(code))) host.dataset.turnstileError = String(code);
+          setVerification(verificationFailureMessage(code), true);
           return true;
         },
       });

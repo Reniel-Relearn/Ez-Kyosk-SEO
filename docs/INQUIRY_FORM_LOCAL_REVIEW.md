@@ -2,6 +2,8 @@
 
 December 4, 2026 · Asia/Manila. Branch `feat/inquiry-delivery-preparation`. Local-only; no push, merge, frontend publication or email sending.
 
+**Later production-release update:** the owner subsequently approved deploying the real form directly to `www.ezkyosk.com/contact/` for normal-browser acceptance. The backend is enabled at version `4c0c92f6-2adf-4f3e-a04b-7b5314d6e241`, and this release's Pages workflow enables the form/processing notice. The links below remain the separate no-send review snapshot. Their original local-only status does not describe the later production release. See B6 in [the launch plan](INQUIRY_DELIVERY_LAUNCH_PLAN.md); full real form acceptance is still pending and must not be inferred from publication.
+
 ## Review links
 
 **Owner review completed — December 4, 2026:** the owner confirmed “Review done, continue.” Local layout/copy review is complete. This does not approve public activation or establish provider-retention settings, monitoring ownership or real delivery acceptance. Read-only remote verification after this confirmation found sending disabled, the sender unset, and both required credentials present as Secret bindings; no private values were retrieved.

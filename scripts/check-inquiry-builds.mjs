@@ -8,6 +8,7 @@ const cases=[
   {name:'review-subpath',base:'/Ez-Kyosk-SEO',review:'true',enabled:'false',privacy:'false',endpoint:''},
   {name:'endpoint-without-approval',base:'/',review:'false',enabled:'true',privacy:'false',endpoint:'https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry'},
   {name:'enabled-shape-test-only',base:'/',review:'false',enabled:'true',privacy:'true',endpoint:'https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry'},
+  {name:'rollback-retains-processing-notice',base:'/',review:'false',enabled:'false',privacy:'true',endpoint:''},
   {name:'review-final',base:'/',review:'true',enabled:'false',privacy:'false',endpoint:''},
 ];
 for(const item of cases){
@@ -23,4 +24,4 @@ for(const item of cases){
   console.log('PASS '+item.name);
 }
 await writeFile(`${folder}/report.json`,JSON.stringify(cases.map(c=>({...c,passed:true})),null,2));
-console.log('PASS: four inquiry build configurations. Final dist is local review, endpoint empty, sending/Privacy approval flags false, indexing off.');
+console.log('PASS: five inquiry build configurations, including rollback. Final dist is local review, endpoint empty, sending/Privacy approval flags false, indexing off.');
