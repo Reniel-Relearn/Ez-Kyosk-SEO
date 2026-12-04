@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test handler.test.mjs runtime-config.test.mjs brevo-probe.test.mjs",
+    "test": "node --test handler.test.mjs runtime-config.test.mjs brevo-probe.test.mjs e2e-session.test.mjs",
     "check:package": "wrangler deploy --dry-run --config wrangler.jsonc --outdir ../../artifacts/inquiry-worker-dry-run",
     "deploy": "wrangler deploy --config wrangler.jsonc"
   },
