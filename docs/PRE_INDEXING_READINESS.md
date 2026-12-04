@@ -76,7 +76,9 @@ There were **18 open issues** at the start of this pass. Approved scope is to up
 | #38, #49, #50, #51 | Keep open/awaiting brief or evidence: animation, languages, official social URLs and named-client publication permission. |
 | #45, #46, #47, #48 | Remain held: search-demand research, real Articles, additional screenshot references and four-card restructuring. No automatic reopening. |
 
-Expected after the four verified closures: **14 open issues**, of which several are deliberate holds/owner decisions. Public issue updates must distinguish implementation evidence from owner reports. Do not update all historical comments or reopen closed asset work merely to replace old links.
+**Reconciliation completed and read back:** #41, #42, #43 and #52 are closed with completion comments. #32, #39 and #44 have current evidence/next-gate descriptions and remain open. GitHub now lists **14 open issues**, of which several are deliberate holds/owner decisions. Public updates distinguish implementation evidence from owner reports. Historical source references were preserved; no unrelated held issue was reopened or closed.
+
+Readiness documentation/audit checkpoint `25bbfea` is saved on `chore/pre-indexing-readiness` for review. Only docs and the isolated audit script changed; the diff against `origin/main` contains no website source, Worker, deployment workflow, robots, sitemap or search-policy changes. The review branch is not merged and does not publish a new website release.
 
 ## Exact next phases — no indexing yet
 
