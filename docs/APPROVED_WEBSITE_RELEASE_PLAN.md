@@ -36,7 +36,11 @@ December 4, 2026 · Asia/Manila. Owner approved preparing the release locally, f
 - [x] Verify no review notices, hidden prototype routes, dead inquiry forms, new horizontal bands or unapproved network requests.
 - [x] Commit scoped milestones locally, provide separate release preview and wait for owner review. Original prototype remains at port 4350.
 
-### A4. Publication gate (not authorized by local preparation)
+### A4. Publication — complete December 4, 2026
+
+The owner approved publication after local review. [PR #60](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/pull/60) merged as `b4bb042e87f46cb5137bbfe329d32948a7148f89`. All four PR checks and post-merge checks passed. [Pages deployment](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/actions/runs/47296994914) succeeded. Live: https://www.ezkyosk.com/ and https://www.ezkyosk.com/yourai/.
+
+Live browser verification repeated all 100 layouts and 29 accessibility scans successfully, including navigation, direct email, screenshot controls and no-JavaScript behavior. HTTP/apex/www redirects resolve to HTTPS www. Public pages remain noindex and automatic inquiries remain disabled. No real email was sent by verification. Historical local-preparation restrictions below have been superseded only for this approved design publication, not for form/search activation.
 After approval: push focused release branch, open PR, pass CI, inspect diff, merge to main and monitor existing Pages workflow. Verify www/apex HTTPS, Home/About Us/YourAI/Offers/Contact, images and mobile. Report deployment/PR links and previous commit rollback target. No DNS/hosting migration is expected.
 
 ## Release B — inquiry delivery (separate branch and approval gates)
@@ -56,7 +60,7 @@ Separately approve crawl eligibility, sitemap, canonicals and indexing flag; exc
 
 ## Completion definition
 
-This task finishes at **A3 local review**, not deployment. Later publication and inquiry testing require their recorded approvals/human steps. No production state is changed by preparing this branch.
+Release A finished at **A4 verified publication** after the recorded owner approval. Release B is isolated on `feat/inquiry-delivery-preparation`, with its account/secret/test/activation gates in [the inquiry launch plan](INQUIRY_DELIVERY_LAUNCH_PLAN.md). Release C remains unapproved. The original prototype and unrelated dirty worktree remain preserved.
 
 ## A3 completed locally — publication review pending
 

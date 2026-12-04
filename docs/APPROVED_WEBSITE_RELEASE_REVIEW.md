@@ -2,6 +2,8 @@
 
 December 4, 2026 · Asia/Manila.
 
+**Publication update:** Local review was approved. [PR #60](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/pull/60) merged, and [GitHub Pages deployment succeeded](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/actions/runs/47296994914). Live: https://www.ezkyosk.com/yourai/. Live regression repeated all 100 responsive/theme layouts and 29 accessibility scans successfully. HTTPS/apex redirects, public metadata and direct-email Contact passed. Automatic inquiry collection and search indexing remain off. The remaining text records the original local-review handoff, not an outstanding publication gate.
+
 Branch: `release/approved-website-design`. Based on remote main `b40434e`. Original prototype stays separate at `prototype/ordering-yourai` / `264b18d` and port 4350.
 
 ## Review links

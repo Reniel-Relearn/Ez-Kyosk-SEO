@@ -1,0 +1,72 @@
+# Website inquiries — separate delivery launch
+
+December 4, 2026 · Asia/Manila. Branch `feat/inquiry-delivery-preparation`, worktree `inquiry-delivery-preparation`, based on published design commit `b4bb042`.
+
+## Current facts and boundaries
+
+- The approved design is published through [PR #60](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/pull/60). [Deployment](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/actions/runs/47296994914) passed. Home, About Us, Offers, YourAI, Contact and Privacy are live under https://www.ezkyosk.com/.
+- The public Contact page currently opens the visitor's email application. The visitor must send the message there. It is not yet automatic website-to-inbox delivery.
+- The owner confirmed a restricted Brevo API key was created and saved privately. The earlier phone-code/key-creation blocker is superseded. No private key was read, copied or requested in chat.
+- Domain authentication, verified info@ sender, working GoDaddy send/receive and public Turnstile site key were previously owner-confirmed. Actual transactional-sending permission and real notification delivery still need verification.
+- No database is planned: Cloudflare validates/security-checks, Brevo sends, and GoDaddy stores delivered email. Failed attempts can be lost. No durable retry queue or exactly-once guarantee.
+- No DNS/nameserver migration, paid upgrades, marketing enrollment, SMS, auto-replies, CRM or automated failure alerts are included. Search launch remains separate.
+
+## B1 — isolated local preparation
+
+Transferred only the existing Worker handler/config/tests and frontend helper/config/tests from the dirty original `EZ KYOSK` worktree. Original files and unrelated assets remain untouched. The old form/Privacy drafts were deliberately **not** copied over the newly approved public pages.
+
+The frontend helpers are staged code, not yet imported by Contact. Contact/Privacy and the Pages deploy workflow remain byte-for-byte unchanged from the design release. There is no inactive public form. A future focused frontend change must integrate these helpers and be reviewed.
+
+Backend defaults: `ENABLE_INQUIRIES=false`, blank sender, no credentials. Browser launch requires independent endpoint, enabled and privacy-approved flags. Secret-file patterns are ignored. CI includes the mock tests. All **54 Node tests passed** after reconciling the deployment guard with the approved direct-email page. Tests cover validation, fixed recipient, Reply-To, origins, token checks, limits, failures, ambiguous acceptance and no blind resend. No provider requests or real sends occur in these tests.
+
+Pinned command-line tooling for this launch: `wrangler@4.171.0`, checked against the official npm package on December 4. Package lock and website dependencies are unchanged. The disabled Worker **dry-run passed**: 8.32 KiB upload / 2.96 KiB gzip, declared rate-limit binding, false enable flag and blank sender. A dry-run is not a Cloudflare deployment or proof of real token/email behavior.
+
+`wrangler whoami` reported **not authenticated**. Work stops at the owner login in B2. No temporary account, cloud Worker, remote secrets, private key reads, live sends or public form activation was performed. The staging modules are committed locally only; no inquiry PR has been published.
+
+## B2 — owner authentication and disabled Worker
+
+1. Owner confirms in Brevo that transactional sending is allowed and `info@ezkyosk.com` remains a verified sender. Share status only, not API key screenshots.
+2. If Wrangler is not authenticated, open a local terminal and run:
+
+   ```powershell
+   Set-Location 'C:\Users\galan\Projects\EZ -KYOSK-SEO-Website\inquiry-delivery-preparation'
+   npx.cmd --yes wrangler@4.171.0 login
+   ```
+
+   Complete Cloudflare's browser sign-in/consent and MFA yourself. Do not provide passwords, recovery codes, tokens or account-wide API credentials in chat. Tell the developer when login is complete. Do not run a production deployment or enable sending yet.
+3. Developer checks the selected account and uniqueness of rate namespace `1001`, confirms the free-plan binding and deploys **only** `workers/inquiries/wrangler.jsonc`, still disabled. The repository's root Wrangler config is unrelated and must not be used. Keep observability off until access/retention is reviewed.
+4. Developer reports the exact disabled Worker and its workers.dev endpoint before private credential entry. No website hostname/DNS changes are required.
+
+## B3 — owner-only private secret entry
+
+Once that exact disabled Worker exists, owner enters `BREVO_API_KEY` and `TURNSTILE_SECRET_KEY` using Cloudflare's Worker **Secret** fields or prompted secret commands. Never use plain-text vars, source, shell command arguments, chat, screenshots, issues, or `PUBLIC_` build variables. The public Turnstile site key is not a secret.
+
+Use verified `SENDER_EMAIL=info@ezkyosk.com`; recipient stays fixed to that inbox and visitor email becomes Reply-To. Do not enable `ENABLE_INQUIRIES` yet. Do not grant unrelated Brevo resources. Secret existence alone does not pass delivery acceptance.
+
+## B4 — frontend, privacy and operational review
+
+1. Reconcile the staged responsive Turnstile form with the current Contact ordering/YourAI copy. Keep direct email as fallback. Preserve all unrelated design/navigation content.
+2. Test widget flexible/compact behavior, themes, keyboard, expiry/error/retry, validation, duplicate clicks and uncertain outcomes with mocks. Do not claim mock iframe checks validate real Cloudflare behavior.
+3. Describe actual Cloudflare/Turnstile/Brevo/GoDaddy processing before collection. Preserve approved inquiry retention: review six months after the last exchange, delete within twelve months; later correspondence resets the period. This does not automatically delete provider logs/backups.
+4. Owner confirms the person responsible for inbox, Brevo failures, privacy requests and manual deletion. Review provider message/log retention and access; disable unnecessary email open/click tracking. No invented operational owner or legal compliance guarantee.
+5. Obtain owner approval for harmless controlled live tests. Do not silently activate the public form for testing.
+
+## B5 — controlled real acceptance
+
+With authorization, enable controlled testing; test actual Turnstile hostname/action, fixed recipient and unique reference. Verify Brevo acceptance **and actual GoDaddy inbox/spam receipt**. Owner replies and confirms Reply-To routes correctly; inspect authentication results without exposing private message contents. Provider acceptance is not inbox delivery. Ambiguous failures are not automatically retried.
+
+Return sending to disabled if review is incomplete. No automated loss-recovery or independent failure notification exists in this version. Start with an owner-agreed manual launch check cadence; do not claim a reminder is scheduled.
+
+## B6 — public activation approval, release and rollback
+
+Only after real acceptance and Privacy review, obtain activation approval, publish a focused PR and configure the public endpoint/explicit frontend flags. Deploy and repeat one consented live submission/reply. Keep search indexing off. Document actual status and close only independently verified issue scope.
+
+Rollback: disable backend sending, remove frontend activation flags/endpoint and redeploy the approved direct-email Contact experience. Preserve accurate Privacy for data already processed. Disabling is not deletion. No DNS changes or cancellation of the working mailbox.
+
+## Sources rechecked December 4
+
+- [Cloudflare Worker encrypted secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
+- [Cloudflare rate-limit bindings: approximate and per-location](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
+- [Brevo sender and transactional email API](https://developers.brevo.com/docs/send-a-transactional-email)
+
+No new automatic monitoring, database, live credentials or collection is established merely by this plan.
