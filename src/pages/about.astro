@@ -1,4 +1,7 @@
 ---
-import LegacyPage from '../components/LegacyPage.astro';
+import Layout from '../layouts/Layout.astro';
+import {sitePath} from '../lib/sitePath';
 ---
-<LegacyPage section="about-us" label="About Us" />
+<Layout title="About Us has a new address | Ez Kyosk" description="Continue to the dedicated Ez Kyosk PH About Us page to learn about our business and approach.">
+  <section class="proto-section"><div class="proto-intro"><span class="eyebrow">About Us</span><h1>Our story has a new address.</h1><p>Find our company introduction and approach on the dedicated About Us page.</p><div class="proto-actions"><a class="button" href={sitePath('/about-us/')}>Continue to About Us</a></div></div></section>
+</Layout>

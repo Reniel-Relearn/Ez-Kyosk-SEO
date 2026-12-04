@@ -1,0 +1,43 @@
+---
+import {Image} from 'astro:assets';
+import logo from '../../assets/YOURAI-logo.png';
+import {sitePath} from '../lib/sitePath';
+import {searchIndexingEnabled,pageIsIndexable} from '../lib/searchPolicy.mjs';
+import '../styles/yourai-receptionist.css';
+const {title='YourAI AI Receptionist System | Ez Kyosk',description='Meet Yumi, the digital attendant in YourAI. Explore a working AI receptionist prototype with voice conversations, guest verification and spoken welcomes. Request a tailored quotation.'}=Astro.props;
+const allowIndexing=searchIndexingEnabled(Astro.site,import.meta.env.PUBLIC_SEARCH_INDEXING_ENABLED)&&pageIsIndexable(Astro.url.pathname,import.meta.env.BASE_URL);
+const canonical=Astro.site?new URL(Astro.url.pathname,Astro.site).href:undefined;
+const shareImage=Astro.site?new URL(logo.src,Astro.site).href:undefined;
+const schema=canonical?{'@context':'https://schema.org','@type':'WebPage',name:title,description,url:canonical,inLanguage:'en',about:{'@type':'SoftwareApplication',name:'YourAI AI Receptionist System',applicationCategory:'BusinessApplication'}}:undefined;
+---
+<!doctype html>
+<html lang="en" class="no-js" data-yourai-receptionist>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080909" />
+    {!allowIndexing&&<meta name="robots" content="noindex, nofollow" />}
+    <script is:inline>document.documentElement.classList.replace('no-js','js');</script>
+    <title>{title}</title><meta name="description" content={description} />
+    {canonical&&<link rel="canonical" href={canonical} />}
+    <link rel="icon" href={sitePath('/favicon.png')} type="image/png" />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="YourAI" />
+    {canonical&&<meta property="og:url" content={canonical} />}
+    {shareImage&&<><meta property="og:image" content={shareImage} /><meta property="og:image:alt" content="YourAI AI Receptionist System in silver and gold" /></>}
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema&&<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\u003c')} />}
+  </head>
+  <body class="ya-body">
+    <a class="ya-skip" href="#main">Skip to content</a>
+    <header class="ya-masthead ya-boundary">
+      <a class="ya-wordmark" href="#yourai-top" aria-label="YourAI, back to top"><Image src={logo} width={560} format="webp" quality={90} alt="YourAI AI Receptionist System" loading="eager" /></a>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="ya-footer ya-boundary">
+      <p>YourAI <span>AI Receptionist System</span></p>
+      <div><a href={sitePath('/')}>Back to Ez Kyosk</a><a href={sitePath('/privacy/')}>Privacy notice</a></div>
+      <small>YourAI AI Receptionist System. Presented by Ez Kyosk PH.</small>
+    </footer>
+  </body>
+</html>

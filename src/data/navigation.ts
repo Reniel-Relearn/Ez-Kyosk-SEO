@@ -4,6 +4,6 @@ export const navigation = [
   { label: 'How It Works', path: '/', section: 'how-it-works' },
   { label: 'Industries', path: '/', section: 'industries' },
   { label: 'Plans & Pricing', path: '/offers/' },
-  { label: 'About Us', path: '/', section: 'about-us' },
+  { label: 'About Us', path: '/about-us/' },
   { label: 'Articles', path: '/articles/' },
 ];

@@ -8,6 +8,7 @@ import '../styles/navigation.css';
 import '../styles/ending.css';
 import '../styles/brand-royal-blue.css';
 import { navigation } from '../data/navigation';
+import '../styles/top-chrome.css';
 
 const {
   homeHero = false,
@@ -70,7 +71,7 @@ const schema = canonical ? {
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\u003c')} />}
     {!allowIndexing && <meta name="robots" content="noindex, nofollow" />}
   </head>
-  <body data-home-hero={homeHero ? 'true' : undefined} data-retained-page={retainedPage ? 'true' : undefined} data-home-url={sitePath('/')}>
+  <body data-home-hero={homeHero ? 'true' : undefined} data-retained-page={retainedPage ? 'true' : undefined} data-home-url={sitePath('/')} data-at-page-top="true">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" data-site-header>
       <BrandLogo eager />
@@ -95,7 +96,7 @@ const schema = canonical ? {
         </div>
         <div class="footer-links"><span class="footer-label">Products</span><a href={sitePath('/')} data-section="products">Explore products</a><a href={sitePath('/')} data-section="how-it-works">How It Works</a><a href={sitePath('/offers/')}>Plans &amp; Pricing</a></div>
         <div class="footer-links"><span class="footer-label">Industries</span><a href={sitePath('/')} data-section="industry-hospitality">Hospitality &amp; food</a><a href={sitePath('/')} data-section="industry-retail">Retail &amp; shops</a><a href={sitePath('/')} data-section="industry-wellness">Wellness &amp; beauty</a><a href={sitePath('/')} data-section="industry-services">Services &amp; B2B</a></div>
-        <div class="footer-links"><span class="footer-label">Company</span><a href={sitePath('/')} data-section="about-us">About Us</a><a href={sitePath('/articles/')}>Articles</a><a href={sitePath('/contact/')}>Request a Demo</a><a href={sitePath('/privacy/')}>Privacy notice</a></div>
+        <div class="footer-links"><span class="footer-label">Company</span><a href={sitePath('/about-us/')}>About Us</a><a href={sitePath('/articles/')}>Articles</a><a href={sitePath('/contact/')}>Request a Demo</a><a href={sitePath('/privacy/')}>Privacy notice</a></div>
       </div>
       <div class="footer-bottom"><span>© {new Date().getFullYear()} Ez Kyosk.</span><span>Your Menu. Their Order. One Simple Screen.</span></div>
     </footer>
@@ -147,5 +148,6 @@ const schema = canonical ? {
       } else reveals.forEach(element => element.classList.add('is-visible'));
     </script>
     <script>import '../scripts/section-navigation';</script>
+    <script>import '../scripts/header-surface';</script>
   </body>
 </html>
