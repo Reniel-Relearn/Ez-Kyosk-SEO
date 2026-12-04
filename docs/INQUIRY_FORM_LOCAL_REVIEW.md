@@ -1,8 +1,8 @@
 # Inquiry form and Privacy — local review
 
-December 4, 2026 · Asia/Manila. Branch `feat/inquiry-delivery-preparation`. Local-only; no push, merge, frontend publication or email sending.
+December 4, 2026 · Asia/Manila. Historical local-review record from branch `feat/inquiry-delivery-preparation`. The original no-send snapshot links below are not the published form.
 
-**Later production-release update:** the owner subsequently approved deploying the real form directly to `www.ezkyosk.com/contact/` for normal-browser acceptance. The backend is enabled at version `4c0c92f6-2adf-4f3e-a04b-7b5314d6e241`, and this release's Pages workflow enables the form/processing notice. The links below remain the separate no-send review snapshot. Their original local-only status does not describe the later production release. See B6 in [the launch plan](INQUIRY_DELIVERY_LAUNCH_PLAN.md); full real form acceptance is still pending and must not be inferred from publication.
+**Current production update:** [PR #61](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/pull/61) is merged and deployed as `e010278`. The backend is enabled at version `4c0c92f6-2adf-4f3e-a04b-7b5314d6e241`; Contact and its processing notice are live. Owner confirmed normal-browser operation, visitor Reply-To and SPF/DKIM/DMARC all pass, and approved the manual monitoring routine. Private message authentication is owner-confirmed, not independently inspected. See B6 in [the launch plan](INQUIRY_DELIVERY_LAUNCH_PLAN.md) and [the current readiness report](PRE_INDEXING_READINESS.md). Historical pending items below are superseded only where that later evidence explicitly resolves them. Search remains disabled pending human content review.
 
 ## Review links
 

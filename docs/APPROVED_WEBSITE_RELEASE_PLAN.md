@@ -2,6 +2,8 @@
 
 December 4, 2026 · Asia/Manila. Owner approved preparing the release locally, followed by a review gate before publication.
 
+**Current consolidated status:** Release A was published through PR #60; Release B was published through [PR #61](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/pull/61), merge `e010278`, with the successful real-flow/Reply-To/message-authentication results subsequently owner-confirmed. Release C is approved for **readiness work only**, explicitly stopping at human content/design review before indexing. See [readiness evidence and issue disposition](PRE_INDEXING_READINESS.md) and [the whole-website review](PRE_INDEXING_CONTENT_REVIEW.md). Earlier preparation prohibitions and pending labels below describe their dated checkpoints, not the current published form.
+
 ## Baselines and isolation
 
 - Remote main verified/fetched: `b40434e17056d39c3ac3b95ff68230d6f00ec0f3`.
@@ -60,7 +62,7 @@ Separately approve crawl eligibility, sitemap, canonicals and indexing flag; exc
 
 ## Completion definition
 
-Release A finished at **A4 verified publication** after the recorded owner approval. Release B is isolated on `feat/inquiry-delivery-preparation`, with its account/secret/test/activation gates in [the inquiry launch plan](INQUIRY_DELIVERY_LAUNCH_PLAN.md). Release C remains unapproved. The original prototype and unrelated dirty worktree remain preserved.
+Release A finished at **A4 verified publication**. Release B finished at PR #61 publication and subsequent owner-confirmed live acceptance; its historical gates and rollback are in [the inquiry launch plan](INQUIRY_DELIVERY_LAUNCH_PLAN.md). Release C readiness/reconciliation is authorized, but content changes, indexing and search submissions remain subject to the explicit human gates in the current readiness report. Original prototype and unrelated dirty worktree remain preserved.
 
 ## A3 completed locally — publication review pending
 

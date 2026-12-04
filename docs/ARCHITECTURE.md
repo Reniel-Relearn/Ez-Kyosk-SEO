@@ -2,6 +2,8 @@
 
 Date: 18 November 2026, Asia/Manila.
 
+**Current checkpoint — December 4:** Domain/HTTPS, the approved About/YourAI website release and real inquiry/Privacy release are published through PRs #57/#60/#61. Owner confirms the real inquiry flow, Reply-To and email authentication pass. The active readiness work is [pre-indexing review](PRE_INDEXING_READINESS.md), with [all-page content review](PRE_INDEXING_CONTENT_REVIEW.md) required before search activation. The scrolled-header contrast issue is reproduced and awaits an appearance decision. No indexing or search submission is authorized. Older phase and hold labels below are historical where superseded; the readiness issue matrix distinguishes completed work from remaining holds.
+
 Latest publication: Phase 13 accepted runtime scopes A/B/C/D/F and follow-ups are deployed and live-verified from c1177b2. See [release evidence](PHASE_13_RELEASE.md). #30 is resolved; #1 remains open for held work. This supersedes the pre-publication status wording below, without clearing E's launch/asset holds.
 
 Status: PHASES 1-12 COMPLETE for accepted scope and live verified. Phase 13 A/B/C/D/F and both follow-up revisions are implemented, locally tested and owner-approved for publication in separate commits. See [patch status](PHASE_13_PATCH_PLAN.md) and [approved decisions](PHASE_13_DESIGN_DECISIONS.md). The original [audit](PHASE_13_AUDIT.md) and [feedback matrix](PHASE_13_FEEDBACK_MATRIX.md) retain dated evidence; their initial pending states are superseded by the patch plan. Image/research holds and header-contrast launch concern remain. Companion: [phase plan](DIVIDE_AND_CONQUER_PLAN.md).

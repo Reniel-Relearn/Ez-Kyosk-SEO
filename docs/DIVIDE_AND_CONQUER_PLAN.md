@@ -2,6 +2,8 @@
 
 Date: 18 November 2026, Asia/Manila.
 
+**Current next phase — December 4:** Complete the [pre-indexing readiness/handoff](PRE_INDEXING_READINESS.md), then **stop for human review of all public content** using [the page-by-page review](PRE_INDEXING_CONTENT_REVIEW.md). Domain, approved About/YourAI presentation and inquiry/Privacy releases are published; owner confirms real delivery, Reply-To and message authentication pass. No repeat domain migration, image overhaul or provider setup is needed. Search activation, sitemap submissions and the header appearance change remain gated. Older phase text below preserves history, not the current execution queue.
+
 Latest release: approved Phase 13 runtime fixes and follow-ups are deployed and live-verified from c1177b2. See [publication and issue disposition](PHASE_13_RELEASE.md). #30 is closed; #1 and the held artwork/research/header-readability scope remain open. Earlier pre-publication entries are historical where superseded.
 
 Companion: [Revision architecture](ARCHITECTURE.md).
@@ -353,4 +355,4 @@ These do not block Phase 1 and are not implicitly released after Phase 13.
 
 ## Current next action
 
-Owner reviews **Phase 1: Hero Section** above. After approval, implement that phase locally only and return for review. Do not execute Phase 2, generate images or deploy from the instruction to create this plan.
+Owner reviews **Home first**, then Offers/product positioning, YourAI, About Us, Contact, Privacy and Articles treatment in [the current content-review brief](PRE_INDEXING_CONTENT_REVIEW.md). Decide the scrolled-header alternative separately. After exact wording/appearance approval, implement locally with search still disabled and return for acceptance/publication approval. Do not enable indexing or submit a sitemap from approval of this review work. The original Phase 1 instruction is historical and completed.

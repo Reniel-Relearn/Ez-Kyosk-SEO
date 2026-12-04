@@ -4,6 +4,8 @@ Planning date and owner-confirmed purchase date: **1 December 2026**, Asia/Manil
 
 This is the single end-to-end plan: purchase, mailbox, ownership verification, website configuration, DNS/HTTPS cutover, demo-request email delivery and ongoing renewal. Creating this plan does not authorize code implementation, DNS edits, paid services, cancellation, form activation, indexing or publication. Work is approved and reviewed phase by phase.
 
+**Current checkpoint — December 4:** Phases A–E are complete for the deployed domain/mailbox scope. The approved Cloudflare Worker/Brevo implementation and Privacy notice are published through [PR #61](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/pull/61), merge `e010278`; owner has confirmed live form operation, visitor Reply-To and SPF/DKIM/DMARC all pass. Manual monitoring is approved. Search indexing remains off, and the next required gate is [whole-website human content review](PRE_INDEXING_CONTENT_REVIEW.md), not another provider selection or DNS cutover. See [current readiness, operational details and issue status](PRE_INDEXING_READINESS.md). Earlier dated instructions/history below do not override this checkpoint.
+
 ## 1. Outcome and current status
 
 The website stays on GitHub Pages; GoDaddy supplies the registered domain, DNS and mailbox. No extra website hosting or custom database is proposed for the initial inquiry flow. Keep the existing approved design, logo, accents, photos and pricing unchanged.
@@ -15,11 +17,11 @@ The website stays on GitHub Pages; GoDaddy supplies the registered domain, DNS a
 | Mailbox sends and receives | Complete, owner tested before and after DNS edits | Both directions work after cutover DNS changes; actual website-form delivery remains separate |
 | GitHub ownership TXT verification | Complete, owner confirmed | Keep the verification TXT; its long hostname is not the public website address |
 | Website DNS backup | Complete, owner confirmed | Export saved privately; Forwarding screenshot shows domain/subdomains not set up |
-| Preferred www address | Configured in GitHub Pages | Updated/read back www.ezkyosk.com; DNS and certificate still pending |
+| Preferred www address | Complete | https://www.ezkyosk.com is the verified HTTPS destination; apex redirects to it |
 | Root-path website build | Published via PR #57 | Merge 04329ca; Pages run 46679777316 and four main CI checks passed; target DNS still parked |
 | Website DNS and HTTPS | Complete, verified December 2, 2026 | Valid certificate covers both names; HTTPS enforced; entry/deeper-path/old-link redirects and live browser/asset checks passed |
-| Real demo-request delivery | Not activated | Current Contact form is preview-only without PUBLIC_FORM_ENDPOINT |
-| Form provider and privacy terms | Needs approval | Do not buy a service or collect visitor data automatically |
+| Real demo-request delivery | Published December 4; owner-confirmed acceptance | Cloudflare Worker + Brevo to info@; owner confirms receipt, Reply-To and message authentication |
+| Form provider and privacy terms | Approved and published | Required/optional fields, processors, manual retention and privacy contact match the live notice; no database or paid upgrade added |
 | Search indexing | Separate launch gate | Keep review restrictions until explicitly approved |
 | 2027 renewal/cancellation decision | Unconfirmed | No cancellation or scheduled reminder has been performed |
 
@@ -145,6 +147,8 @@ Acceptance: www website, apex redirect, HTTPS and existing mailbox work. Phase F
 
 ## Phase F. Approve the automatic demo-email service and CTA behavior
 
+**Completed through the later inquiry-delivery plan.** Selected implementation is Cloudflare Worker validation/Turnstile plus Brevo transactional sending to the existing GoDaddy mailbox. The original evaluation steps below are retained for traceability, not a request to select or buy another service.
+
 1. Confirm this intended behavior with the owner: primary Request a Demo opens /contact/; form submission automatically sends its details to info@; Email us is the optional mail-client fallback. No automatic message just from visiting/clicking a CTA.
 2. Select a managed HTTPS form service that supports the existing browser FormData POST and JSON response. Evaluate recipient verification, domain restrictions, spam/rate controls, quota/overflow behavior, email authentication/deliverability, provider retention/access/deletion, accessibility and cost. Verify current terms at selection time; no vendor, plan or new paid subscription is selected by this document.
 3. Use an owner-controlled account, verify info@ as destination, enable appropriate security controls and record who monitors failures/spam/quota. Do not expose mailbox credentials or private mail API keys in browser code or any PUBLIC_ environment setting.
@@ -154,6 +158,8 @@ Acceptance: www website, apex redirect, HTTPS and existing mailbox work. Phase F
 Acceptance: provider/recipient/privacy/security/cost decisions approved; test-mode endpoint available. If a managed provider cannot meet requirements and a custom handler/CRM/database is desired, pause and write a separately approved technical plan rather than building one silently.
 
 ## Phase G. Implement the form-to-info@ delivery
+
+**Published through PR #61; owner-confirmed live acceptance.** Actual notification uses the fixed subject `New Ez Kyosk website inquiry`, validated visitor Reply-To, real server-side security checks and explicit acceptance/uncertain-failure handling. The original proposal below is not authority to replace that implementation or repeat real sends. Search remains disabled.
 
 1. Separate branch/PR from domain migration; keep existing CTA copy/destinations unless the owner approves a specific change. Audit header/hero/final CTA, Offers, payment/product inquiries, FAQ, About and Industries links. Topic context must be visible/editable; do not put visitor contact information in query strings. This applies to inquiry CTAs, not every button: preserve the external Explore Ez Kyosk destination and native product checkout visualizations; they must not silently send inquiry emails.
 2. Set PUBLIC_CONTACT_EMAIL=info@ezkyosk.com and the approved PUBLIC_FORM_ENDPOINT in the intended deployment environment. These two values are public. Never put SMTP credentials or private API keys in Astro client code, the repository or public build output. GitHub Pages cannot safely act as a secret-bearing mail server.
@@ -200,17 +206,19 @@ Final working outcome: https://www.ezkyosk.com works over HTTPS; apex redirects;
 - [x] Owner confirmed domain and Professional Email purchase.
 - [x] Owner confirmed mailbox sends/receives.
 - [x] Owner confirmed GitHub domain verification succeeds.
-- [ ] Record real domain/mail renewal dates and save complete DNS backup.
+- [x] Save complete DNS backup (owner confirmed before cutover).
+- [ ] Record actual domain/mail renewal/charge dates and key-expiry review dates privately.
 - [x] Approve and implement root-domain configuration with explicit indexing gate locally.
 - [x] Review root build, approve publication and coordinate custom-domain/DNS cutover; PR #57 deployed and owner saved website DNS edits.
 - [x] Verify www/apex/HTTPS, pages/assets and mailbox after cutover (December 2, 2026).
-- [ ] Approve form provider, CTA behavior, privacy, spam controls and any costs.
-- [ ] Implement/test automatic demo emails to info@ and secondary mailto fallback.
-- [ ] Approve/publicize form release; verify actual inbox receipt and reply.
+- [x] Approve form provider, CTA behavior, privacy and spam controls; no paid upgrade added.
+- [x] Implement/test automatic demo emails to info@ and secondary mailto fallback.
+- [x] Approve/publish the form release; owner confirms live receipt, Reply-To and SPF/DKIM/DMARC pass.
 - [ ] Separately approve production indexing; update relevant focused issues accurately.
-- [ ] Record operational owner, quotas, renewal review and rollback evidence.
+- [x] Record owner responsibility, approved manual monitoring/retention routine and rollback evidence.
+- [ ] Confirm actual account quota/renewal/key-review dates; no reminders are automatically scheduled.
 
-**Next approval gate: Phase F provider/privacy planning.** Phase E is complete: certificate, enforced HTTPS, final redirects, live browser/assets and post-DNS mailbox continuity are verified. PR #57 is merged/deployed (04329ca). No further DNS edits or forwarding are needed. Actual email authentication headers have not been inspected; keep #41 open for that acceptance without conflating it with automatic website delivery (#42). The Benefits text-color revision and new two-product YourAI/Ordering page remain separate; indexing and actual inquiry delivery remain off.
+**Next gate: human content/design review before search activation.** Domain/HTTPS/mailbox and the published form/Privacy workflow are complete for approved scope. Message authentication and Reply-To are now owner-confirmed passing. About Us and YourAI design revisions are already published through PR #60; do not recreate the superseded two-product prototype. No further website DNS or forwarding edits are needed. Indexing and sitemap submission remain explicitly unapproved; owner account renewal/key dates still need confirmation. Use the current readiness and content-review documents above.
 
 ## 6. What the DNS records mean, and whether they are secret
 

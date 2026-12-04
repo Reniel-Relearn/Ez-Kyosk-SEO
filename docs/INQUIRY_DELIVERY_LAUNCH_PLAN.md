@@ -2,18 +2,20 @@
 
 December 4, 2026 · Asia/Manila. Branch `feat/inquiry-delivery-preparation`, worktree `inquiry-delivery-preparation`, based on published design commit `b4bb042`.
 
-**Current status:** owner explicitly approved direct production deployment on December 4 after the private real-widget test failed. The corrected production Worker is enabled and its six rejection/CORS checks passed. The Pages workflow in this release enables the real Contact form and corresponding Privacy notice. **Normal-browser Turnstile/form acceptance, visitor Reply-To and authentication review are still pending**; release configuration is not a claim those tests passed. Provider-only delivery previously reached the owner's inbox. See B6 for the exact Worker version, deployment/rollback procedure and next human test. The `4353` local preview remains no-send. Earlier preparation/preflight records below are historical.
+**Current status — December 4:** [PR #61](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/pull/61) merged as `e010278`; [Pages deployment succeeded](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/actions/runs/47343521495). The real Contact form, approved processing notice and enabled production Worker are live. Owner confirmed the normal-browser flow works, then explicitly confirmed **Reply-To and SPF/DKIM/DMARC all pass**, and approved the manual monitoring routine. These private acceptance results are owner-confirmed, not independently inspected message headers. Search indexing stays off. See [current readiness and human content-review gate](PRE_INDEXING_READINESS.md). The `4353` preview remains a historical no-send snapshot; earlier preparation/test failures below are historical and not rewritten as passing tests.
 
 ## Current facts and boundaries
 
 - The approved design is published through [PR #60](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/pull/60). [Deployment](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/actions/runs/47296994914) passed. Home, About Us, Offers, YourAI, Contact and Privacy are live under https://www.ezkyosk.com/.
-- The public Contact page currently opens the visitor's email application. The visitor must send the message there. It is not yet automatic website-to-inbox delivery.
+- Public Contact now submits through the validated Cloudflare Worker/Brevo path to `info@ezkyosk.com`; a secondary email link opens the visitor's email application and still requires them to send there.
 - The owner confirmed a restricted Brevo API key was created and saved privately. The earlier phone-code/key-creation blocker is superseded. No private key was read, copied or requested in chat.
-- Domain authentication, verified info@ sender, working GoDaddy send/receive and public Turnstile site key were previously owner-confirmed. The December 4 approved provider test subsequently established transactional sending and one inbox receipt. Actual form/Turnstile acceptance, visitor Reply-To and authentication review are still pending.
+- Domain authentication, verified info@ sender, working GoDaddy send/receive and public Turnstile site key were previously owner-confirmed. The provider-only test established one inbox receipt. The subsequent public-form acceptance, visitor Reply-To and passing message authentication were separately confirmed by the owner after publication.
 - No database is planned: Cloudflare validates/security-checks, Brevo sends, and GoDaddy stores delivered email. Failed attempts can be lost. No durable retry queue or exactly-once guarantee.
 - No DNS/nameserver migration, paid upgrades, marketing enrollment, SMS, auto-replies, CRM or automated failure alerts are included. Search launch remains separate.
 
 ## B1 — isolated local preparation
+
+Historical preparation checkpoint; it does not describe the currently published Contact/Privacy integration.
 
 Transferred only the existing Worker handler/config/tests and frontend helper/config/tests from the dirty original `EZ KYOSK` worktree. Original files and unrelated assets remain untouched. The old form/Privacy drafts were deliberately **not** copied over the newly approved public pages.
 
@@ -172,6 +174,12 @@ With authorization, enable controlled testing; test actual Turnstile hostname/ac
 Return sending to disabled if review is incomplete. No automated loss-recovery or independent failure notification exists in this version. Start with an owner-agreed manual launch check cadence; do not claim a reminder is scheduled.
 
 ## B6 — public activation approval, release and rollback
+
+### Acceptance recorded after publication — December 4
+
+Owner first reported “Everything is working now,” then answered **“all pass”** when specifically asked about visitor Reply-To and delivered-message SPF, DKIM and DMARC. Record that as owner-confirmed real acceptance; no private email/header content was retrieved and this readiness pass sent no extra notification. Publication and read-only live-page checks are verified separately from that owner report.
+
+Owner also approved daily Inbox/Spam/Brevo-failure checks for the first week and after releases, weekly delivery/quota checks afterward, and manual correspondence review six months after the last exchange with deletion within twelve months. This is an approved manual routine, not an installed reminder, automated loss alert or deletion job. Actual renewal/key dates still need owner account review. Search activation is explicitly held for the all-page human review in [the readiness report](PRE_INDEXING_READINESS.md).
 
 ### December 4 — approved direct production release
 
