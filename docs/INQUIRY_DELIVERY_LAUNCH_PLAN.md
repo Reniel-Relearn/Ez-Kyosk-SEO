@@ -2,7 +2,7 @@
 
 December 4, 2026 · Asia/Manila. Branch `feat/inquiry-delivery-preparation`, worktree `inquiry-delivery-preparation`, based on published design commit `b4bb042`.
 
-**Current status:** B2 disabled Worker deployment and remote safety checks complete. Backend: https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry . Waiting for B3 owner-only secret entry and confirmation of Brevo transactional-sending permission. This is not public form activation or verified email delivery. Earlier preparation/preflight records below are historical.
+**Current status:** B2 disabled deployment and B3 owner secret entry complete; B4 local form/Privacy implementation and verification complete, awaiting owner review. Form: http://127.0.0.1:4353/contact/ ; Privacy: http://127.0.0.1:4353/privacy/ . Backend remains disabled at https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry . Account-level Brevo sending and actual delivery are still unverified. This is not public form activation. See [the review handoff](INQUIRY_FORM_LOCAL_REVIEW.md). Earlier preparation/preflight records below are historical.
 
 ## Current facts and boundaries
 
@@ -86,6 +86,24 @@ Never use plain-text vars, source, shell command arguments, chat, screenshots, i
 Use verified `SENDER_EMAIL=info@ezkyosk.com`; recipient stays fixed to that inbox and visitor email becomes Reply-To. Do not enable `ENABLE_INQUIRIES` yet. Do not grant unrelated Brevo resources. Secret existence alone does not pass delivery acceptance.
 
 ## B4 — frontend, privacy and operational review
+
+### December 4 local implementation complete — review gate
+
+Owner approved local form/Privacy implementation after confirming both production Worker secrets were saved. Read-only remote metadata verified both exact names as `secret_text`; no values were read. The deployed switch remains `false`, sender blank, and six disabled-state checks passed after secret entry. Brevo API-key scope was owner-confirmed, not tested as account activation or delivery proof. No new remote Worker deployment or mutation was performed during B4.
+
+Added two scoped Astro components, `InquiryForm.astro` and `InquiryPrivacy.astro`, retaining the published Contact hero/aside and flush-left Privacy layout. Fields cover both ordering and reception, have explicit labels and original validation limits, and retain the direct-email/no-JavaScript alternative. Turnstile uses flexible sizing with compact below 300px, expiry/error/retry and explicit theme changes; real verification is loaded only in fully enabled mode. Acceptance wording is not a delivery claim. Failure responses keep entries; duplicate clicks and blind automatic resends are prevented.
+
+**Safe rendering map:** default configuration retains the approved direct-email Contact and current Privacy notice. `INQUIRY_LOCAL_REVIEW=true` is a build-time review switch that displays the form and draft, but sets no submission URL, loads no real challenge and sends nothing. It is absent from the Pages deploy workflow. Live mode separately requires both explicit public approval switches, the exact approved Worker endpoint and a public site key. The endpoint allowlist rejects unrelated HTTPS hosts as well as credentials/query/hash variants. A review flag never grants privacy approval or delivery access.
+
+The draft describes Ez Kyosk PH, purpose, required/optional data, Cloudflare/Turnstile/Brevo/GoDaddy processing, Reply-To, mailbox storage, failure uncertainty, preferences and the approved six-/twelve-month retention rule. Provider retention/log access, operational ownership, monitoring cadence, tracking settings and manual deletion remain activation prerequisites, not invented completed facts. This is not a claim of legal certification.
+
+Verified: **55 unit tests**, **six normal website configurations plus four inquiry build configurations**, **100 existing-site/YourAI layouts**, **14 mocked-widget layouts**, **32 local form/Privacy layouts**, and **41 total sampled WCAG scans** passed. Protected asset checks passed for 72 assets. Keyboard labels, no-JS, Privacy alignment, missing/expired/failed verification, nine delivery failure scenarios, uncertain submission, duplicate clicks and value retention passed. Browser tests block/intercept external APIs; mocked challenges are not real Cloudflare verification. No unexpected external requests, page errors or missing assets were observed. The enabled-shape build is a test fixture only and is not served or deployed. Final review snapshot has empty endpoint, live/Privacy flags false, noindex.
+
+The Sites workflow influenced the responsive/visual/accessibility validation and preservation of the current production email fallback. Wrangler guidance preserved private credential boundaries and the independent backend/frontend activation gates. No framework/dependency, root website deployment workflow, shared navigation, unrelated section, pricing or image changes were made in this local implementation.
+
+Review server serves a fixed generated snapshot under ignored `artifacts/inquiry-review-site`; it will not flip modes when another build runs. Reports/screenshots: ignored `artifacts/inquiry-local`, `artifacts/inquiry-review`, `artifacts/approved-release`, `artifacts/inquiry-builds` and `artifacts/domain-phase-c`. [Handoff and restart instructions](INQUIRY_FORM_LOCAL_REVIEW.md).
+
+Next: owner reviews layout/copy and processing notice. Then agree on a protected, controlled real-test method and explicitly authorize the test; verify actual Turnstile, Brevo acceptance, receipt/spam placement, Reply-To and authentication. Final activation remains a separate approval after operations/Privacy review. Do not turn on `ENABLE_INQUIRIES` merely because local tests passed.
 
 1. Reconcile the staged responsive Turnstile form with the current Contact ordering/YourAI copy. Keep direct email as fallback. Preserve all unrelated design/navigation content.
 2. Test widget flexible/compact behavior, themes, keyboard, expiry/error/retry, validation, duplicate clicks and uncertain outcomes with mocks. Do not claim mock iframe checks validate real Cloudflare behavior.
