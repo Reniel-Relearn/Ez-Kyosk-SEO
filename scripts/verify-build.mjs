@@ -7,8 +7,8 @@ import { journeyImages } from '../src/data/journeyImages.mjs';
 import { faqs } from '../src/data/product.ts';
 import { indexableRoutes, searchIndexingEnabled, pageIsIndexable } from '../src/lib/searchPolicy.mjs';
 
-const paths = ['', 'offers', 'articles', 'features', 'how-it-works', 'solutions', 'about', 'contact', 'privacy'];
-const retired = ['features','how-it-works','solutions','about'];
+const paths = ['', 'offers', 'yourai', 'articles', 'features', 'how-it-works', 'solutions', 'about', 'about-us', 'contact', 'privacy'];
+const retired = ['features','how-it-works','solutions'];
 const basePath = `/${(process.env.BASE_PATH || '').replace(/^\/+|\/+$/g, '')}`.replace(/^\/$/, '');
 const indexingEnabled = searchIndexingEnabled(process.env.SITE_URL, process.env.PUBLIC_SEARCH_INDEXING_ENABLED);
 const pages = new Map();
@@ -26,7 +26,7 @@ for (const path of paths) {
   const html = await readFile(locationFor(url), 'utf8');
   pages.set(url, html);
   assert.ok([...html.matchAll(/\bez\s+kyosk\b/gi)].every(match => match[0] === 'Ez Kyosk'), `${url}: canonical brand spelling`);
-  assert.ok(html.includes('ez-kyosk-lockup.'), `${url}: original shared logo asset`);
+  assert.ok(html.includes(url==='/yourai/'?'YOURAI-logo.':'ez-kyosk-lockup.'), `${url}: appropriate isolated/shared logo asset`);
   assert.ok(!/hero-kiosk-original|hero-kiosk-branded-v2|platform-self-ordering-v1-|Ez%20Kyosk%20Orbit/.test(html), `${url}: no superseded deployed artwork`);
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${url}: one h1`);
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -39,15 +39,16 @@ for (const path of paths) {
   if (process.env.SITE_URL) {
     const expected = new URL(publicPath(url), process.env.SITE_URL).href;
     assert.ok(html.includes(`rel="canonical" href="${expected}"`), `${url}: canonical`);
-    assert.equal(html.includes('noindex, nofollow'), !indexingEnabled || !pageIsIndexable(publicPath(url), basePath), `${url}: explicit search permission and published-route allowlist`);
+    assert.equal(html.includes('noindex, nofollow'), !indexingEnabled || !pageIsIndexable(publicPath(url), basePath), `${url}: explicit search permission and route eligibility`);
     assert.ok(html.includes('property="og:image"'), `${url}: sharing image`);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1]);
     const nodes = schema['@graph'] || [schema];
     const webPage = nodes.find(node => node['@type'] === 'WebPage');
     const webSite = nodes.find(node => node['@type'] === 'WebSite');
     assert.equal(webPage?.url, expected);
-    assert.equal(webPage?.inLanguage, 'en-PH');
-    assert.equal(webSite?.url, new URL(publicPath('/'), process.env.SITE_URL).href);
+    assert.equal(webPage?.inLanguage, url==='/yourai/'?'en':'en-PH');
+    if(url==='/yourai/')assert.equal(webPage.about?.name,'YourAI AI Receptionist System');
+    else assert.equal(webSite?.url, new URL(publicPath('/'), process.env.SITE_URL).href);
     const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
     assert.ok(image.startsWith(new URL(process.env.SITE_URL).origin));
     await access(locationFor(outputPath(decodeURIComponent(new URL(image).pathname))));
@@ -388,26 +389,35 @@ for (const [id, { stem, alt }] of Object.entries(journeyImages)) {
 }
 const notFound = await readFile('dist/404.html', 'utf8');
 assert.ok(notFound.includes('name="robots" content="noindex, nofollow"'), '404 stays noindex even when search launch is enabled');
-for (const [path,section] of [['features','products'],['how-it-works','how-it-works'],['solutions','industries'],['about','about-us']]) {
+for (const [path,section] of [['features','products'],['how-it-works','how-it-works'],['solutions','industries']]) {
   const html=pages.get('/'+path+'/');
   assert.ok(html.includes('data-legacy-section="'+section+'"'),'legacy fallback destination');
   assert.ok(!/product-section-nav|product-page|journey-map|solution-orbit|about-story/.test(html),'old content removed');
   assert.equal((html.match(/<img\b/g)||[]).length,2,'legacy pages retain branding only');
 }
 const navLabels=['Home','Products','How It Works','Industries','Plans &amp; Pricing','About Us','Articles'];
-for(const html of pages.values()){
+for(const [pageUrl,html] of pages){
+  if(pageUrl==='/yourai/'){
+    assert.ok(!html.includes('main-navigation')&&!html.includes('theme-toggle'),'YourAI has isolated logo-only chrome');
+    continue;
+  }
   const nav=html.match(/<nav id="main-navigation"[\s\S]*?<\/nav>/)?.[0];
-  for(const label of navLabels) assert.ok(nav?.includes('>'+label+'</a>'),'all seven labels');
-  assert.ok(!/href="[^"]*\/(?:features|how-it-works|solutions|about)\//.test(html.split('</head>')[1]),'no retired internal navigation destinations');
+  for(const label of navLabels) assert.ok(nav?.includes('>'+label+'</a>'),'all seven original labels');
+  assert.equal((nav.match(/data-section=/g)||[]).length,4,'Home and three section links retained');
+  assert.ok(!nav.includes('>Meet YourAI</a>'),'YourAI has no header tab');
+  assert.ok(!/href="[^"]*\/(?:features|how-it-works|solutions)\//.test(html.split('</head>')[1]),'no retired internal navigation destinations');
   assert.ok(!/[\u2014]/.test(html),'no em dashes');
 }
 assert.equal((pages.get('/offers/').match(/data-offer-plan=/g)||[]).length,3);
 for(const amount of ['PHP 0','PHP 1,990/month','PHP 3,990/month','PHP 89,000','PHP 9,900','PHP 14,900']) assert.ok(pages.get('/offers/').includes(amount),'approved offer amount: '+amount);
-assert.ok(pages.get('/offers/').includes('optional future upgrade') && pages.get('/offers/').includes('quoted separately'),'offer limitations remain explicit');
+assert.ok(pages.get('/offers/').includes('YourAI conversational ordering is an optional future upgrade.') && pages.get('/offers/').includes('Pricing and availability are not yet finalized.'),'original YourAI teaser copy retained');
+assert.ok(!pages.get('/offers/').includes('offer-visual') && !pages.get('/offers/').includes('Visual placeholder'),'no empty pricing visuals');
 assert.ok(!pages.get('/offers/').includes('Pricing shown is proposed'),'later commercial approval reflected');
 const yourAiSection=pages.get('/offers/').match(/<section class="offers-section offer-upgrade[\s\S]*?<\/section>/)?.[0];
 assert.equal((yourAiSection?.match(/<img\b/g)||[]).length,1,'one supplied YourAI visual');
-assert.ok(yourAiSection.includes('planned YourAI upgrade'),'accurate illustrative future-upgrade alt');
+assert.ok(yourAiSection.includes('Illustration of a kiosk displaying a virtual receptionist for the planned YourAI upgrade'),'original supplied image and descriptive alt retained');
+assert.ok(yourAiSection.includes(`href="${publicPath('/yourai/')}"`) && yourAiSection.includes('>Explore YourAI</a>'),'pricing teaser opens separate YourAI page');
+assert.ok(!yourAiSection.includes('>Ask about YourAI</a>'),'old direct inquiry CTA replaced only in YourAI teaser');
 assert.ok(yourAiSection.includes('loading="lazy"')&&yourAiSection.includes('decoding="async"'),'non-blocking YourAI image');
 assert.ok(!/<button|<form|<audio|<video|<iframe/.test(yourAiSection),'YourAI illustration does not activate voice/payment features');
 assert.equal(createHash('sha256').update(await readFile('assets/Interactive Virtual Receptionist Kiosk.png')).digest('hex'),'80d034c724509dca94730d9dc7b437c1cd888ee277b39d2694d1195d2acf536e','supplied YourAI source unchanged');
@@ -418,7 +428,10 @@ for(const file of yourAiVariants){
  assert.ok([240,360,480,540,720].includes(meta.width));
  assert.equal(meta.height,meta.width*1.5);assert.equal(meta.hasAlpha,true);
 }
-assert.equal((pages.get('/articles/').match(/data-article-placeholder/g)||[]).length,3);
+assert.equal((pages.get('/articles/').match(/data-article-placeholder/g)||[]).length,3,'original reserved article layout restored');
+assert.ok(!pages.get('/about-us/').includes('data-legacy-section') && pages.get('/about-us/').includes('Ez Kyosk PH'),'About Us is a real page, not a Home redirect');
+assert.ok(pages.get('/about/').includes(publicPath('/about-us/')) && !pages.get('/about/').includes('data-legacy-section'),'old About route links to new page without Home redirect');
+assert.ok(homeHtml.includes(`href="${publicPath('/about-us/')}"`),'Home About has dedicated page button');
 assert.ok(!/<time\b|Read more/.test(pages.get('/articles/')),'no fabricated articles');
 assert.ok(!/features\/|how-it-works\/|solutions\/|about\//.test(sitemap),'legacy pages omitted from sitemap');
 for(const target of ['home','products','industries','how-it-works','about-us']) assert.ok(homeHtml.includes('id="'+target+'"'),'Home target');
@@ -438,4 +451,19 @@ assert.ok(faqSection.includes('both after payment'), 'cash tracking follows paym
 assert.ok(faqSection.includes('not included automatically in every package'), 'automated inventory is quotation-dependent');
 assert.ok(!faqSection.includes('Browse → Select → Adjust → Review → Confirm'), 'FAQ no longer stops at ordering microsteps');
 assert.ok([...notFound.matchAll(/\bez\s+kyosk\b/gi)].every(match => match[0] === 'Ez Kyosk'), '404: canonical brand spelling');
-console.log('Passed: 9 content/compatibility documents plus custom 404, internal links/anchors/assets, metadata, indexing controls, sitemap, configured-site schema, Home content and migration contracts.');
+const prototype = pages.get('/yourai/');
+assert.ok(prototype.includes('working prototype, ready for client presentations'),'honest receptionist availability');
+assert.ok(!/data-yourai-ordering|data-order-summary|Confirm order|conversational ordering/i.test(prototype),'ordering illustration removed only from YourAI');
+assert.ok(prototype.includes('Imagine your own.')&&prototype.includes('not an instant avatar editor'),'quotation-based avatar customization');
+assert.ok(prototype.includes('Request a Quotation')&&prototype.includes('Request a Demonstration'),'quotation-first inquiry actions');
+assert.ok(prototype.includes('data-ya-view="portrait"')&&prototype.includes('data-ya-view="landscape"'),'both actual interface views present');
+assert.equal((prototype.match(/data-placeholder=/g)||[]).length,1,'only staff screenshot remains a visual placeholder');
+assert.ok(prototype.includes('noindex, nofollow'), 'YourAI is not indexable');
+assert.ok(!/<form\b|<audio\b|<video\b|<iframe\b/.test(prototype), 'no capture, account or external embed');
+assert.ok(!/vercel\.app|barangay|Year-End Party/.test(prototype), 'no retired or external demo marketing');
+const contact=pages.get('/contact/');
+assert.ok(!/<form\b|<input\b|<textarea\b/.test(contact),'public release has no inactive form');
+assert.ok(contact.includes('mailto:info@ezkyosk.com')&&contact.includes('Review your message and send it there'),'honest direct email inquiry path');
+for(const html of pages.values())assert.ok(!/Local prototype review|Design review only|This local-review form|prototype-review-notice/.test(html),'no website review notices');
+assert.ok(pages.get('/privacy/').includes('six months after the last exchange')&&pages.get('/privacy/').includes('within twelve months'),'approved inquiry retention');
+console.log('Passed: approved public design, direct email, routes, metadata/search gates and protected website assets.');
