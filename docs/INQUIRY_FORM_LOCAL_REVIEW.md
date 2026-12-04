@@ -12,6 +12,8 @@ December 4, 2026 · Asia/Manila. Branch `feat/inquiry-delivery-preparation`. Loc
 
 These links serve the isolated worktree, not the live website or original YourAI prototype. Current live website remains https://www.ezkyosk.com/ with its direct-email Contact page. The Cloudflare backend remains disabled; no real test emails have been sent by this work.
 
+**Delivery-test update — December 4:** the statement above describes the original local review. A later owner-approved, operator-only provider test was accepted by Brevo and the owner confirmed **Arrived in inbox**. Production still uses direct email and the backend is still disabled. This is not yet a real Turnstile/form acceptance test. See the B5 evidence in [the launch plan](INQUIRY_DELIVERY_LAUNCH_PLAN.md).
+
 ## What to review
 
 1. Desktop and phone layouts, field labels and spacing in both light and dark mode. Contact's existing hero, margins, aside and shared navigation are retained.
@@ -36,9 +38,9 @@ Reports live in ignored `artifacts/` directories. No real delivery, actual token
 ## Still required before public activation
 
 1. **Complete:** owner reviewed the local layout/copy and confirmed continuation on December 4.
-2. Confirm operational responsibility for inbox/Brevo failures/privacy requests, initial monitoring cadence, provider record retention/access, unnecessary tracking and manual review/deletion procedure.
-3. Explicitly approve a controlled harmless live test. Agree on its isolated method before enabling anything; the production hostname/origin checks must not be bypassed simply to test on localhost.
-4. Verify Brevo acceptance **and actual GoDaddy receipt**, Reply-To and authentication. API-key permission alone does not prove account-level sending activation. If activation is missing, follow Brevo support's legitimate review process rather than bypass it.
+2. **Partly complete:** owner will monitor inquiries, delivery failures and privacy requests; owner reports completing the proposed one-month Brevo logs/no previews settings. Account access, tracking, operational cadence and mailbox deletion procedure still need confirmation; provider settings are owner-reported, not independently inspected.
+3. **Provider test complete:** one actual Brevo notification accepted and owner-confirmed in inbox. A separate end-to-end form test still requires authorization for one additional harmless email. Production hostname/origin checks and real Turnstile must remain enforced; no localhost CAPTCHA bypass.
+4. Verify actual form security, visitor Reply-To and message authentication before activation. The provider-only test uses the business mailbox as Reply-To and does not establish visitor reply routing. No Brevo activation workaround was needed: the existing restricted key successfully sent the approved message.
 5. Only after acceptance and Privacy/operational review: approve a focused activation PR, deploy the form and retest a consented submission. Keep search launch separate and retain direct-email rollback.
 
 ## Restart local review

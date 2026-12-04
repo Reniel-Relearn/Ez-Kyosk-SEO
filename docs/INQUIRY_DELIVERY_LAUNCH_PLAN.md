@@ -2,14 +2,14 @@
 
 December 4, 2026 · Asia/Manila. Branch `feat/inquiry-delivery-preparation`, worktree `inquiry-delivery-preparation`, based on published design commit `b4bb042`.
 
-**Current status:** B2 disabled deployment and B3 owner secret entry complete; B4 local form/Privacy implementation, verification and owner local review complete. Owner confirmed “Review done, continue” on December 4. Form: http://127.0.0.1:4353/contact/ ; Privacy: http://127.0.0.1:4353/privacy/ . Backend remains disabled at https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry . Account-level Brevo sending and actual delivery are still unverified. Operations/provider settings and bounded real-test authorization remain next; this is not public form activation. See [the review handoff](INQUIRY_FORM_LOCAL_REVIEW.md). Earlier preparation/preflight records below are historical.
+**Current status:** B2/B3 complete; B4 local review accepted; B5 provider-only delivery accepted by Brevo and **owner-confirmed in inbox** on December 4. Owner accepted monitoring responsibility and reports completing the proposed Brevo retention settings. Real Turnstile/form acceptance, visitor Reply-To, authentication review and public activation remain pending. Form: http://127.0.0.1:4353/contact/ ; Privacy: http://127.0.0.1:4353/privacy/ . Production backend remains disabled at https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry . No inquiry branch push, public activation or website deployment occurred. See [the review handoff](INQUIRY_FORM_LOCAL_REVIEW.md). Earlier preparation/preflight records below are historical.
 
 ## Current facts and boundaries
 
 - The approved design is published through [PR #60](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/pull/60). [Deployment](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/actions/runs/47296994914) passed. Home, About Us, Offers, YourAI, Contact and Privacy are live under https://www.ezkyosk.com/.
 - The public Contact page currently opens the visitor's email application. The visitor must send the message there. It is not yet automatic website-to-inbox delivery.
 - The owner confirmed a restricted Brevo API key was created and saved privately. The earlier phone-code/key-creation blocker is superseded. No private key was read, copied or requested in chat.
-- Domain authentication, verified info@ sender, working GoDaddy send/receive and public Turnstile site key were previously owner-confirmed. Actual transactional-sending permission and real notification delivery still need verification.
+- Domain authentication, verified info@ sender, working GoDaddy send/receive and public Turnstile site key were previously owner-confirmed. The December 4 approved provider test subsequently established transactional sending and one inbox receipt. Actual form/Turnstile acceptance, visitor Reply-To and authentication review are still pending.
 - No database is planned: Cloudflare validates/security-checks, Brevo sends, and GoDaddy stores delivered email. Failed attempts can be lost. No durable retry queue or exactly-once guarantee.
 - No DNS/nameserver migration, paid upgrades, marketing enrollment, SMS, auto-replies, CRM or automated failure alerts are included. Search launch remains separate.
 
@@ -112,6 +112,29 @@ Next: owner reviews layout/copy and processing notice. Then agree on a protected
 5. Obtain owner approval for harmless controlled live tests. Do not silently activate the public form for testing.
 
 ## B5 — controlled real acceptance
+
+### Verified provider-only acceptance — December 4, 2026
+
+Owner confirmed they will monitor inquiries/failures/privacy requests, reported completing the proposed sender-specific one-month log retention and Never store previews settings, and explicitly approved one harmless test. These settings are owner-reported, not independently inspected. No other sender's retention settings were changed by the developer. The mailbox six-/twelve-month retention rule remains unchanged; no deletion automation or scheduled monitoring was installed.
+
+The test ran using pinned Wrangler 4.171.0 **remote development**, with existing Worker secrets retained remotely. No production version was uploaded/deployed. The temporary probe required a cryptographically random authorization token whose hash alone entered the Worker bundle, expired after two minutes, exposed no key values, ignored incoming content and fixed all mail fields. The local proxy bound only to `127.0.0.1`; its process tree was stopped after each run. Read-only mode could not invoke its send path. No new database, queue, subscription, DNS record or recipient was introduced. Never deploy `brevo-probe.mjs` as the production entry point.
+
+The first local probe invocation failed **before a Brevo request**: the runtime rejected `redirect: 'error'` at compatibility date `2026-12-02` without `fetch_redirect_error`. No blind resend followed the initially uncertain result. Read-only diagnosis identified the exact runtime error; the targeted compatibility flag was added locally, preserving fail-closed redirect handling and the existing compatibility date. A read-only Brevo query then returned 200 with no matching test events. Only after resolving that pre-network failure was the approved provider request made. [Cloudflare's required compatibility flag](https://developers.cloudflare.com/changelog/post/2026-11-28-fetch-redirect-error/).
+
+- One actual notification: subject **Ez Kyosk website - approved delivery test**, sender/recipient/Reply-To `info@ezkyosk.com`; no customer information, attachments, autoresponder or retries.
+- Brevo returned **201**, message ID `<202612041210.58122246858@smtp-relay.mailin.fr>`; reference `0ea9a0c6-9a69-441a-af4d-d582cfb88f06`.
+- Read-only event lookup for that exact message reported **delivered at December 4, 20:10:47 +08:00**. Owner subsequently confirmed **Arrived in inbox**. This establishes this notification's receipt, not a guarantee of future deliverability.
+- Remote-dev test sessions stopped. Production active version remained `f0522717-fbf4-409b-b190-324b07b3d24b`, `ENABLE_INQUIRIES=false`, sender unset and both encrypted secrets present. Six remote disabled-state/CORS smoke checks passed afterward.
+- **65 mocked/unit regression tests passed**; disabled production package dry run passed. New checks cover the compatibility flag, inactive/expired/unauthorized probe, read-only send prohibition, fixed content, sanitized errors and no retries. The real remote-dev read-only and sending requests establish that the flag works in Cloudflare's hosted runtime; Node mocks alone did not establish this.
+- The compatibility fix is local and must be included in the eventual Worker release. No production observability, live form or search-indexing flag was enabled.
+
+Evidence is under ignored `artifacts/inquiry-real-test/`. Historical records include the initial pre-network failure; do not count the local proxy POST counter as proof of a provider send. Only the accepted message above was sent.
+
+### Remaining acceptance gate
+
+Obtain approval for **one additional harmless end-to-end form submission**, not another provider-only probe. Prepare a separate enabled review build (never publish it automatically) and a protected remote-dev instance of the actual handler with the compatibility fix and test-only enabled/sender overrides. Use the real `www.ezkyosk.com` page origin and real Turnstile hostname/action. A private browser test transport may serve the local review build at that origin and forward only the approved endpoint to the protected remote-dev session; it must not replace a Turnstile result, weaken Origin checks or expose an enabled public form. If actual verification needs a human challenge, stop for the owner to complete it rather than automate around it. Confirm challenge completion, single acceptance, inbox receipt, visitor Reply-To and authentication; shut down the test session afterward. This method remains proposed, not already implemented or passed.
+
+Account access and unnecessary tracking still require review. Record an actual monitoring cadence and manual retention/deletion procedure before public launch. API permissions do not prove these operational decisions.
 
 ### December 4 — local review accepted; remaining human decisions
 
