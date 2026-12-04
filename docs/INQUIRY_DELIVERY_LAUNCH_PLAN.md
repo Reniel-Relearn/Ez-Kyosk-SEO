@@ -2,6 +2,8 @@
 
 December 4, 2026 · Asia/Manila. Branch `feat/inquiry-delivery-preparation`, worktree `inquiry-delivery-preparation`, based on published design commit `b4bb042`.
 
+**Current status:** B2 disabled Worker deployment and remote safety checks complete. Backend: https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry . Waiting for B3 owner-only secret entry and confirmation of Brevo transactional-sending permission. This is not public form activation or verified email delivery. Earlier preparation/preflight records below are historical.
+
 ## Current facts and boundaries
 
 - The approved design is published through [PR #60](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/pull/60). [Deployment](https://github.com/Reniel-Relearn/Ez-Kyosk-SEO/actions/runs/47296994914) passed. Home, About Us, Offers, YourAI, Contact and Privacy are live under https://www.ezkyosk.com/.
@@ -31,11 +33,11 @@ Registered `cloudflare` MCP at `https://mcp.cloudflare.com/mcp`, preserving the 
 
 ## B2 — owner authentication and disabled Worker
 
-### December 4 approved deployment preflight — human prerequisite
+### December 4 approved deployment preflight — resolved human prerequisite
 
 Owner approved deploying the disabled Worker. The authenticated Cloudflare account currently lists **no Workers**, so no existing Worker will be overwritten and no deployed rate-limit binding conflicts with namespace `1001` were found. The account's Workers subdomain lookup returned error `10007`: no `workers.dev` subdomain exists. Cloudflare's response explicitly directs the owner to open **Workers & Pages** for the first time to initialize it. No deploy command was run, no remote Worker was created and no website/DNS/email settings changed.
 
-**Immediate owner action:** in the already authenticated browser, open https://dash.cloudflare.com/?to=/:account/workers/workers-and-pages . If asked, complete the free Workers onboarding/subdomain setup only. Do not connect a Git repository, import the website, transfer DNS, buy a domain, choose a paid plan or enter API secrets. Report when the Workers & Pages overview is accessible. The existing approval still applies; after this prerequisite is confirmed, resume the disabled deployment and verify its endpoint before secret entry.
+**Initial owner action — now complete:** in the already authenticated browser, open Workers & Pages to initialize the account subdomain. The owner confirmed this step; Cloudflare now returns `ezkyosk` as the account subdomain. No website repository import, DNS change or paid upgrade was requested by this work.
 
 Following the Wrangler skill, pinned `wrangler@4.171.0` in a separate backend `workers/inquiries/package.json` and lockfile; the website's package and lockfile are unchanged. Local dependency install and `npm run check:package` passed, with disabled sending, blank sender and the expected rate binding. All 54 mock tests passed again. Observability remains off per the approved privacy gate, despite the production best-practices recommendation for logs/traces; access, retention and sampling must be reviewed before live inquiry activation. No queue or new storage was added.
 
@@ -61,7 +63,25 @@ Open only the fresh terminal-generated Cloudflare verification URL in the browse
 
 ## B3 — owner-only private secret entry
 
-Once that exact disabled Worker exists, owner enters `BREVO_API_KEY` and `TURNSTILE_SECRET_KEY` using Cloudflare's Worker **Secret** fields or prompted secret commands. Never use plain-text vars, source, shell command arguments, chat, screenshots, issues, or `PUBLIC_` build variables. The public Turnstile site key is not a secret.
+### B2 deployed and verified — December 4
+
+- Target: the verified business account; Worker `ezkyosk-inquiries`, top-level configuration `workers/inquiries/wrangler.jsonc`. The account listed no existing Workers before deployment; namespace `1001` had no deployed binding conflicts. Account default usage model reported `standard`; no subscription, paid-plan or billing mutation was made.
+- Command from the isolated backend package: `npm.cmd run deploy -- --strict --no-autoconfig`, pinned Wrangler `4.171.0`, explicit verified account selected in process environment. Existing compatibility date `2026-12-02` preserved. No root Astro/static website configuration was deployed.
+- Code checkpoint: `81a7197`. Deployed version: `08343e68-13d6-4c9d-bc23-d8784b26ba8d`.
+- Worker URL: https://ezkyosk-inquiries.ezkyosk.workers.dev . Future form endpoint: https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry . These are backend URLs, not replacements for https://www.ezkyosk.com/; opening their root in a browser is not a product/demo page.
+- Remote settings verified through read-only MCP: `ENABLE_INQUIRIES=false`; sender blank; zero secret bindings; rate binding `INQUIRY_RATE_LIMITER`, namespace `1001`, 5 per 60 seconds. This approximate per-location rate limit is not a global daily quota guard.
+- `scripts/verify-inquiry-disabled.mjs` passed six remote checks: empty allowed-origin POST rejected with 503/unavailable; missing/disallowed origin rejected; GET rejected; valid preflight accepted; invalid preflight rejected. No-cache/CORS/reference contract checks passed. No names, email addresses, message, token or provider API request was submitted. This verifies disabled operation, not email delivery.
+- Website files/workflow, DNS and GoDaddy mailbox settings were not changed. Source observability remains intentionally off until the separate privacy/access/retention review. No inquiry PR or public form was published.
+
+### Immediate owner-only steps
+
+1. In Cloudflare **Workers & Pages**, open **ezkyosk-inquiries → Settings → Variables and Secrets → Add**.
+2. Select type **Secret**, name `BREVO_API_KEY`, and privately enter the restricted Brevo API key.
+3. Add a second **Secret**, name `TURNSTILE_SECRET_KEY`, and privately enter the secret for the existing Turnstile widget. Do not enter its public site key here.
+4. Save/deploy the secret changes to this Worker only. Leave `ENABLE_INQUIRIES=false` and the sender unchanged. A secret change publishes a version, but the false switch must remain in place.
+5. Tell the developer **“Both Worker secrets saved”** and whether Brevo permits transactional sending. Do not share secret values, screenshots of entries or credential files. The developer will inspect names/types only and recheck disabled behavior.
+
+Never use plain-text vars, source, shell command arguments, chat, screenshots, issues, or `PUBLIC_` build variables for secrets. The public Turnstile site key is not a secret. [Cloudflare secret-entry documentation](https://developers.cloudflare.com/workers/configuration/secrets/#via-the-dashboard).
 
 Use verified `SENDER_EMAIL=info@ezkyosk.com`; recipient stays fixed to that inbox and visitor email becomes Reply-To. Do not enable `ENABLE_INQUIRIES` yet. Do not grant unrelated Brevo resources. Secret existence alone does not pass delivery acceptance.
 

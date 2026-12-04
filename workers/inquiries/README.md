@@ -1,6 +1,6 @@
 # Inquiry backend
 
-This package is separate from the Astro website and its root Wrangler config. Target Worker: `ezkyosk-inquiries`. Deployment is owner-approved but paused until Workers & Pages initializes the account's `workers.dev` subdomain; see `docs/INQUIRY_DELIVERY_LAUNCH_PLAN.md` at the repository root.
+This package is separate from the Astro website and its root Wrangler config. Target Worker: `ezkyosk-inquiries`. The owner-approved **disabled** deployment completed December 4, 2026, version `08343e68-13d6-4c9d-bc23-d8784b26ba8d`. Six remote safety checks passed. Endpoint: https://ezkyosk-inquiries.ezkyosk.workers.dev/inquiry . See `docs/INQUIRY_DELIVERY_LAUNCH_PLAN.md` at the repository root for owner-only secret entry and all remaining activation gates.
 
 From this folder:
 
