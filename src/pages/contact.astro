@@ -2,9 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import {sitePath} from '../lib/sitePath';
 import ContactProcessIcon from '../components/ContactProcessIcon.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { inquiryConfiguration } from '../lib/inquiryConfig.mjs';
 import '../styles/retained-pages.css';
 const email=import.meta.env.PUBLIC_CONTACT_EMAIL||'info@ezkyosk.com';
 const inquiryEmail='mailto:'+email+'?subject='+encodeURIComponent('Ez Kyosk or YourAI inquiry');
+const inquiry = inquiryConfiguration({ ...import.meta.env, INQUIRY_LOCAL_REVIEW: import.meta.env.INQUIRY_LOCAL_REVIEW });
 ---
 <Layout retainedPage title="Contact Ez Kyosk PH: Demos and Quotations" description="Contact Ez Kyosk PH for a self-ordering kiosk demo, YourAI receptionist presentation or a quotation tailored to your business requirements.">
   <section class="page-hero text-hero contact-hero section-shell">
@@ -12,7 +15,7 @@ const inquiryEmail='mailto:'+email+'?subject='+encodeURIComponent('Ez Kyosk or Y
     <div class="contact-points" data-reveal><div><span><ContactProcessIcon kind="workflow" /></span><p>Walk through your ordering or reception requirements.</p></div><div><span><ContactProcessIcon kind="operations" /></span><p>Discuss configuration, equipment and the experience you want to create.</p></div><div><span><ContactProcessIcon kind="quotation" /></span><p>Agree on the information needed for a useful quotation.</p></div></div>
   </section>
   <section class="contact-section section-shell">
-    <div class="contact-form-wrap contact-email-wrap" data-reveal>
+    {inquiry.showForm ? <InquiryForm {...inquiry} email={email} /> : <div class="contact-form-wrap contact-email-wrap" data-reveal>
       <span class="eyebrow">Start the conversation</span><h2>Email your requirements.</h2>
       <p>For a demonstration or quotation, contact our team at:</p>
       <a class="contact-email-address" href={'mailto:'+email}>{email}</a>
@@ -21,7 +24,7 @@ const inquiryEmail='mailto:'+email+'?subject='+encodeURIComponent('Ez Kyosk or Y
       <h3>Helpful details to include</h3>
       <ul class="contact-email-list"><li>Your name and business or organization</li><li>Ez Kyosk self-ordering, YourAI reception, or both</li><li>Your intended use, equipment and configuration needs</li><li>Any questions you would like us to cover</li></ul>
       <p class="form-privacy">Please avoid sending passwords, payment details, medical records or identity documents. Read our <a class="text-link" href={sitePath('/privacy/')}>privacy notice</a> before contacting us.</p>
-    </div>
+    </div>}
     <aside class="contact-aside" data-reveal><span class="eyebrow eyebrow-light">Built around your requirements</span><h2>A clearer starting point.</h2><ul class="check-list check-list-light"><li>Self-ordering and checkout experience</li><li>YourAI receptionist demonstration</li><li>Avatar and reception customization</li><li>Hardware and supported system connections</li><li>Usage, implementation scope and quotation</li></ul><p>Product availability, pricing, configuration and implementation are discussed and confirmed in the agreed proposal.</p></aside>
   </section>
 </Layout>

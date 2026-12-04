@@ -41,3 +41,20 @@ jobs:
       - run: npm run build
       - run: node scripts/verify-build.mjs
       - run: node scripts/check-preservation.mjs
+  inquiry-builds:
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      PUBLIC_SEARCH_INDEXING_ENABLED: 'false'
+      PUBLIC_INQUIRIES_ENABLED: 'false'
+      PUBLIC_INQUIRY_PRIVACY_APPROVED: 'false'
+      PUBLIC_FORM_ENDPOINT: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      # Build fixtures only: no browser challenges, provider calls or deployment.
+      - run: node scripts/check-inquiry-builds.mjs

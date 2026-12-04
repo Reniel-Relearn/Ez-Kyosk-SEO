@@ -124,7 +124,7 @@ export function initContactForm(form) {
     clearFieldErrors();
     if (!form.reportValidity()) return;
     if (!live) {
-      status.textContent = 'Preview complete. Nothing was sent or saved. Online inquiries are not yet enabled.';
+      status.textContent = 'Local review only. Nothing was submitted by this form. Your entries remain here.';
       return;
     }
     if (!token) {

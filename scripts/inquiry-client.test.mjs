@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { inquiryConfiguration, turnstileSiteKey } from '../src/lib/inquiryConfig.mjs';
+import { inquiryConfiguration, turnstileSiteKey, inquiryEndpoint } from '../src/lib/inquiryConfig.mjs';
 import { sendInquiry } from '../src/scripts/contact-form.mjs';
 
 const configured = {
-  PUBLIC_FORM_ENDPOINT: 'https://example.workers.dev/inquiry',
+  PUBLIC_FORM_ENDPOINT: inquiryEndpoint,
   PUBLIC_INQUIRIES_ENABLED: 'true', PUBLIC_INQUIRY_PRIVACY_APPROVED: 'true',
 };
 const requestId = '8ef148ae-b11d-4daa-a72e-43ea9dfd1698';
@@ -17,9 +17,18 @@ test('endpoint, privacy and activation are independent fail-closed gates', () =>
   for (const field of ['PUBLIC_INQUIRIES_ENABLED', 'PUBLIC_INQUIRY_PRIVACY_APPROVED']) {
     for (const value of ['', undefined, 'false', 'TRUE', '1']) assert.equal(inquiryConfiguration({ ...configured, [field]: value }).live, false);
   }
-  for (const endpoint of ['http://example.test/inquiry', 'https://user:pass@example.test/inquiry', 'https://example.test/inquiry?email=x', 'https://example.test/inquiry#x', 'https://example.test/other', 'broken']) {
+  for (const endpoint of ['https://example.workers.dev/inquiry', 'http://example.test/inquiry', 'https://user:pass@example.test/inquiry', 'https://example.test/inquiry?email=x', 'https://example.test/inquiry#x', 'https://example.test/other', inquiryEndpoint+'?email=x', inquiryEndpoint+'#x', 'broken']) {
     assert.equal(inquiryConfiguration({ ...configured, PUBLIC_FORM_ENDPOINT: endpoint }).live, false);
   }
+});
+
+test('local review exposes a layout, never activates delivery or privacy approval', () => {
+  assert.equal(inquiryConfiguration({}).showForm, false);
+  for (const value of [undefined, '', 'false', 'TRUE', '1']) assert.equal(inquiryConfiguration({INQUIRY_LOCAL_REVIEW:value}).showForm, false);
+  const review = inquiryConfiguration({ INQUIRY_LOCAL_REVIEW: 'true', PUBLIC_FORM_ENDPOINT: inquiryEndpoint });
+  assert.equal(review.review, true); assert.equal(review.showForm, true);
+  assert.equal(review.live, false); assert.equal(review.privacyApproved, false);
+  assert.equal(inquiryConfiguration({...configured, INQUIRY_LOCAL_REVIEW:'true'}).review, false);
 });
 
 test('accepts only the explicit backend acceptance contract', async () => {
@@ -65,9 +74,13 @@ test('Pages deployment stays endpoint-disabled; no frontend secrets or auto-enab
   assert.ok(!workflow.includes("PUBLIC_INQUIRY_PRIVACY_APPROVED: 'true'"));
   const contact = await readFile('src/pages/contact.astro', 'utf8');
   assert.ok(!contact.includes('BREVO_API_KEY')); assert.ok(!contact.includes('TURNSTILE_SECRET_KEY'));
-  // Preparation branch: keep the approved direct-email page until activation review.
-  assert.ok(!contact.includes('<form'));
-  assert.ok(!contact.includes('contact-form.mjs'));
+  assert.ok(!workflow.includes('INQUIRY_LOCAL_REVIEW:'));
+  assert.ok(contact.includes('inquiry.showForm ? <InquiryForm'));
   assert.ok(contact.includes("'mailto:'+email"));
   assert.ok(contact.includes('Review your message and send it there.'));
+  const component = await readFile('src/components/InquiryForm.astro', 'utf8');
+  assert.ok(component.includes('data-inquiry-submit type="submit" disabled'));
+  assert.ok(component.includes("data-endpoint={live ? endpoint : ''}"));
+  assert.ok(component.includes('<noscript>'));
+  assert.ok(!component.includes('BREVO_API_KEY') && !component.includes('TURNSTILE_SECRET_KEY'));
 });
