@@ -37,7 +37,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: node --test scripts/search-policy.test.mjs
+      - run: node --test scripts/search-policy.test.mjs workers/inquiries/handler.test.mjs scripts/inquiry-client.test.mjs
       - run: npm run build
       - run: node scripts/verify-build.mjs
       - run: node scripts/check-preservation.mjs
