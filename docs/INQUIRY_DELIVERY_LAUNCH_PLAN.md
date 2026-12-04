@@ -113,6 +113,18 @@ Next: owner reviews layout/copy and processing notice. Then agree on a protected
 
 ## B5 — controlled real acceptance
 
+### Real-widget failure — December 4, next gate NOT passed
+
+Owner reported the real widget showing **Verification failed**. The private session expired at 21:04:54 Asia/Manila with **zero forwarded submissions**, no provider send and remote development stopped. Production was not activated. Do not interpret the earlier 71 mock tests or remote readiness as real Turnstile acceptance.
+
+A separate minimal widget-only diagnostic (`scripts/diagnose-turnstile-readonly.mjs`) reproduced **600010** at `www.ezkyosk.com` in the same kind of Playwright-controlled headed Edge browser at approximately 21:07. It had no form, Worker endpoint, customer fields, email request or CAPTCHA clicks; the real public key and Cloudflare script were used, and no verification token was retained. Evidence: ignored `artifacts/inquiry-e2e/widget-diagnostic.json`.
+
+Cloudflare classifies `600*` as generic challenge failure. Its official testing documentation states that automated browsers such as Playwright may be detected as bots. The controlled browser is the leading explanation, **not a proven exclusive root cause or proof the production widget configuration is correct**. [Error codes](https://developers.cloudflare.com/turnstile/troubleshooting/client-side-errors/error-codes/), [automated-testing limitations](https://developers.cloudflare.com/turnstile/troubleshooting/testing/).
+
+The read-only Cloudflare MCP connection could not list non-secret widget settings: API returned 403 for missing Turnstile-read scope. This is separate from the already working Wrangler Workers login. No permissions were expanded, secrets retrieved, hostnames added, keys rotated, browser protections hidden or CAPTCHA checks bypassed.
+
+**Proposed correction, requires publication approval:** test in the owner's ordinary, uninstrumented browser on the real HTTPS domain. A narrowly scoped temporary, noindex **verification-only** page could show the real widget at an unlinked path such as `/inquiry-verification/`, with no form, message fields or email delivery. It would be publicly reachable, not private merely because it is unlinked. Publish it independently from the unfinished inquiry branch, leave Contact/backend unchanged, record only success/public error code, then remove it after validation. This is a proposal, not a deployment or a passing end-to-end result. A real one-message form test and final public activation would still follow after successful normal-browser verification.
+
 ### Verified provider-only acceptance — December 4, 2026
 
 Owner confirmed they will monitor inquiries/failures/privacy requests, reported completing the proposed sender-specific one-month log retention and Never store previews settings, and explicitly approved one harmless test. These settings are owner-reported, not independently inspected. No other sender's retention settings were changed by the developer. The mailbox six-/twelve-month retention rule remains unchanged; no deletion automation or scheduled monitoring was installed.
