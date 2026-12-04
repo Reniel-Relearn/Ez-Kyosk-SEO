@@ -21,7 +21,13 @@ Backend defaults: `ENABLE_INQUIRIES=false`, blank sender, no credentials. Browse
 
 Pinned command-line tooling for this launch: `wrangler@4.171.0`, checked against the official npm package on December 4. Package lock and website dependencies are unchanged. The disabled Worker **dry-run passed**: 8.32 KiB upload / 2.96 KiB gzip, declared rate-limit binding, false enable flag and blank sender. A dry-run is not a Cloudflare deployment or proof of real token/email behavior.
 
-`wrangler whoami` reported **not authenticated**. Work stops at the owner login in B2. No temporary account, cloud Worker, remote secrets, private key reads, live sends or public form activation was performed. The staging modules are committed locally only; no inquiry PR has been published.
+Initial `wrangler whoami` reported not authenticated. **Superseded December 4:** owner completed device login and the developer verified usable Wrangler OAuth access to the intended account. No temporary account, cloud Worker, remote secrets, private key reads, live sends or public form activation was performed. The staging modules are committed locally only; no inquiry PR has been published.
+
+### Optional agent setup requested after login
+
+Read the owner's supplied [official Cloudflare setup prompt](https://developers.cloudflare.com/agent-setup/prompt.md). Installed only relevant `cloudflare`, `workers-development`, `workers-best-practices` and `wrangler` skills using the Codex skill installer, pinned to official `cloudflare/skills` commit `47dfc2ce969bf62acf8bc231198ade4bb02712e0`. They live under the owner's Codex skills directory, not the website source. The optional beta `cf` CLI and unrelated skills were not installed.
+
+Registered `cloudflare` MCP at `https://mcp.cloudflare.com/mcp`, preserving the other MCP entries. Its automatic broad OAuth request was stopped before completion. The replacement owner authorization **succeeded**, verified by `Successfully logged in to MCP server 'cloudflare'`, with explicitly restricted read-only `user:read`, `account:read`, `workers-scripts.read`, `workers-scripts.metadata_read` scopes (plus OAuth offline access). No billing or write access was requested in this replacement flow. Reload the agent to load the newly registered MCP tools; authenticated CLI registration does not mean those tools are already present in the current conversation. Installed skills become available on the next turn. Wrangler's verified login is independent and sufficient for the planned Worker CLI workflow.
 
 ## B2 — owner authentication and disabled Worker
 
