@@ -39,3 +39,29 @@ body[data-retained-page] .legal-content p { max-width: none; }
 .contact-email-wrap h3{font-size:20px;line-height:1.35;margin-top:28px}
 .contact-email-list{padding-left:22px;margin-top:14px;color:var(--text-muted)}
 .contact-email-list li+li{margin-top:8px}
+
+/* Scoped form: match Contact's approved grid without changing other pages. */
+.contact-inquiry-wrap h2 { margin-bottom: 16px; font-size: clamp(28px, 3vw, 36px); }
+.inquiry-intro { margin-bottom: 28px; font-size: 16px; }
+.contact-inquiry-wrap .form-grid { gap: 22px; }
+.contact-inquiry-wrap .form-grid label { font-size: 14px; }
+.contact-inquiry-wrap .form-grid input,
+.contact-inquiry-wrap .form-grid select,
+.contact-inquiry-wrap .form-grid textarea { min-width: 0; font: inherit; font-size: 16px; font-weight: 400; }
+.contact-inquiry-wrap .form-grid label > span { color: var(--text-muted); }
+.contact-inquiry-wrap :is(.form-privacy, .form-status, .notice) { font-size: 14px; line-height: 1.65; }
+.inquiry-verification { min-width: 0; padding-block: 4px; }
+.verification-label { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+.turnstile-host { width: 100%; min-width: 0; }
+.verification-status, .inquiry-fallback, .inquiry-email-help { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.verification-status { margin-top: 8px; color: var(--text-muted); }
+.inquiry-fallback { margin-top: 14px; }
+.inquiry-fallback a { text-decoration: underline; text-underline-offset: 3px; }
+.inquiry-email-help { margin-top: 8px; color: var(--text-muted); }
+.verification-retry { min-height: 44px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--control-border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.verification-retry[hidden] { display: none; }
+[data-inquiry-submit]:disabled, .verification-retry:disabled { opacity: .65; cursor: not-allowed; }
+[data-inquiry-form] [aria-invalid="true"] { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 2px; }
+.form-status { overflow-wrap: anywhere; }
+.inquiry-submit-row .button { min-height: 48px; }
+@media (max-width: 600px) { .inquiry-submit-row .button { width: 100%; justify-content: center; } }

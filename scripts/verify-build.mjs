@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { journeyImages } from '../src/data/journeyImages.mjs';
 import { faqs } from '../src/data/product.ts';
 import { indexableRoutes, searchIndexingEnabled, pageIsIndexable } from '../src/lib/searchPolicy.mjs';
+import { inquiryConfiguration } from '../src/lib/inquiryConfig.mjs';
 
 const paths = ['', 'offers', 'yourai', 'articles', 'features', 'how-it-works', 'solutions', 'about', 'about-us', 'contact', 'privacy'];
 const retired = ['features','how-it-works','solutions'];
@@ -462,8 +463,26 @@ assert.ok(prototype.includes('noindex, nofollow'), 'YourAI is not indexable');
 assert.ok(!/<form\b|<audio\b|<video\b|<iframe\b/.test(prototype), 'no capture, account or external embed');
 assert.ok(!/vercel\.app|barangay|Year-End Party/.test(prototype), 'no retired or external demo marketing');
 const contact=pages.get('/contact/');
-assert.ok(!/<form\b|<input\b|<textarea\b/.test(contact),'public release has no inactive form');
-assert.ok(contact.includes('mailto:info@ezkyosk.com')&&contact.includes('Review your message and send it there'),'honest direct email inquiry path');
+const inquiry=inquiryConfiguration(process.env);
+if(inquiry.showForm){
+  assert.equal((contact.match(/<form\b/g)||[]).length,1,'single inquiry form');
+  for(const name of ['name','email','business','phone','business_type','message','_gotcha'])assert.ok(contact.includes(`name="${name}"`),'field '+name);
+  assert.ok(contact.includes(`data-live="${inquiry.live}"`),'explicit form mode');
+  assert.ok(contact.includes('data-inquiry-submit')&&contact.includes('disabled'),'submit starts disabled for no-JS');
+  assert.ok(contact.includes(publicPath('/privacy/')),'base-safe form Privacy link');
+  assert.ok(contact.includes('mailto:info@ezkyosk.com'),'direct email fallback');
+  assert.ok(pages.get('/privacy/').includes('data-inquiry-privacy'),'form processing notice');
+  assert.ok(!contact.includes('src="https://challenges.cloudflare.com'),'no unconditional third-party script');
+  if(!inquiry.live){assert.ok(!contact.includes('data-endpoint="https://'),'review has no submission URL');assert.ok(contact.includes('Local review: online sending is disabled'),'honest local mode');}
+}else{
+  assert.ok(!/<form\b|<input\b|<textarea\b/.test(contact),'inactive production keeps direct email, not a disabled form');
+  assert.ok(contact.includes('mailto:info@ezkyosk.com')&&contact.includes('Review your message and send it there'),'honest direct email inquiry path');
+  assert.ok(!contact.includes('Local review:')&&!pages.get('/privacy/').includes('Local-review draft:'),'no local draft on default public build');
+  if(inquiry.privacyApproved){
+    assert.ok(pages.get('/privacy/').includes('data-inquiry-privacy'),'rollback preserves online processing notice');
+    assert.ok(pages.get('/privacy/').includes('earlier online inquiries'),'rollback describes earlier processing');
+  }
+}
 for(const html of pages.values())assert.ok(!/Local prototype review|Design review only|This local-review form|prototype-review-notice/.test(html),'no website review notices');
 assert.ok(pages.get('/privacy/').includes('six months after the last exchange')&&pages.get('/privacy/').includes('within twelve months'),'approved inquiry retention');
 console.log('Passed: approved public design, direct email, routes, metadata/search gates and protected website assets.');
